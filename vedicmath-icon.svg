@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- VedicMath icon: full-bleed saffron so it is maskable; mark stays inside the 80% safe-zone circle. -->
+  <rect width="512" height="512" fill="#C45C26"/>
+  <!-- "Vertically": one continuous rounded V thread -->
+  <path d="M142 150 L256 360 L370 150" fill="none" stroke="#F7F3EA" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- "Crosswise": a short thread crossing the V (Urdhva-Tiryagbhyam) -->
+  <path d="M160 300 L352 214" fill="none" stroke="#F7F3EA" stroke-width="28" stroke-linecap="round"/>
+</svg>

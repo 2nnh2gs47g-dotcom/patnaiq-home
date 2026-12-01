@@ -12,9 +12,12 @@
 <meta property="og:description" content="An AI product studio building AI-led toolsets that make a big impact. One focused problem at a time, one working toolset at a time.">
 <meta property="og:image" content="https://patnaiq.com/og.svg">
 <meta property="og:url" content="https://patnaiq.com/">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-07-29">
 <meta property="article:modified_time" content="2026-07-29">
-<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -27,7 +30,8 @@
       "description": "An AI product studio building focused, working AI tools.",
       "email": "trustus@patnaiq.com",
       "sameAs": [
-        "https://surfaced.patnaiq.com/"
+        "https://surfaced.patnaiq.com/",
+        "https://vedicmath.patnaiq.com/"
       ]
     },
     {
@@ -47,13 +51,24 @@
       "publisher": { "@id": "https://patnaiq.com/#org" }
     },
     {
+      "@type": "SoftwareApplication",
+      "name": "VedicMath",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "url": "https://vedicmath.patnaiq.com/",
+      "description": "Math Built for the Human Mind, Not Paper. The 16 Sutras of Vedic Mathematics, practised 10 minutes a day.",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@id": "https://patnaiq.com/#org" }
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
           "name": "What does PatnAIQ build?",
           "acceptedAnswer": { "@type": "Answer", "text":
-            "PatnAIQ builds AI-led toolsets that make a big impact. The first, Surfaced, is an AI visibility platform, live today. A sales effectiveness toolset that reshapes how leads are handled is in development, with more to follow." }
+            "PatnAIQ builds AI-led toolsets that make a big impact. The first, Surfaced, is an AI visibility platform, live today. VedicMath, a free Vedic mental-math practice app, is also live. A sales effectiveness toolset that reshapes how leads are handled is in development, with more to follow." }
         },
         {
           "@type": "Question",
@@ -73,225 +88,197 @@
 }
 </script>
 <style>
+
+  :root {
+    --page: #100E0C;
+    --surface: #191614;
+    --ink: #EDE8E0;
+    --muted: #B3ACA2;
+    --line: #2C2722;
+    --accent: #E1C399;
+    --accent-deep: #C9A36C;
+    --free-ink: #E8C9A8;
+  }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; }
-  .wrap { max-width: 960px; margin: 0 auto; padding-left: 26px; padding-right: 26px; }
-  a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  main > .hero { padding-top: 76px; padding-bottom: 28px; }
-  section { padding-top: 4px; }
-  footer { padding-top: 28px; padding-bottom: 60px; }
-  .rule { border: none; margin: 44px 0 0; }
-  h1 { margin-top: 56px; font-weight: 700; letter-spacing: -0.015em; max-width: 21ch; line-height: 1.22; }
-  h3 { margin: 30px 0 10px; letter-spacing: -0.005em; }
-  p + p { margin-top: 16px; }
-  .body p { max-width: 62ch; }
-  .body ul { margin: 12px 0 0; padding-left: 22px; max-width: 60ch; }
-  .body li { margin-bottom: 10px; }
-  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
-  th { text-align: left; font-weight: 400; font-size: 11.5px; letter-spacing: .16em;
-       text-transform: uppercase; padding: 0 14px 12px 0; }
-  td { padding: 18px 14px 18px 0; vertical-align: top; }
-  td.name { font-weight: 700; font-size: 17px; white-space: nowrap; }
-  td.what { max-width: 44ch; }
-  .status { font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
-            border: 1px solid; border-radius: 99px; padding: 3px 12px; white-space: nowrap; }
-  .cta { display: inline-block; margin-top: 26px; padding: 13px 26px;
-         font-weight: 700; font-size: 16px; text-decoration: none; }
-  footer .demo { font-size: 16px; max-width: 58ch; }
-  footer ul { list-style: none; padding: 0; margin: 34px 0 0; display: flex;
-              flex-wrap: wrap; gap: 8px 26px; font-size: 13px; }
-  footer .signals { margin-top: 26px; font-size: 13.5px; max-width: 62ch; }
-  footer .fine { margin-top: 30px; font-size: 12px; }
-  .mark-key { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 38px;
-              font-size: clamp(17px, 2.4vw, 21px); font-weight: 700;
-              letter-spacing: -0.02em; text-transform: none; line-height: 1.3; }
+  body {
+    font: 17px/1.65 Inter, "Helvetica Neue", Arial, sans-serif;
+    background: var(--page); color: var(--ink);
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  a { color: var(--ink); font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: #3A3228; color: var(--accent); }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 40px; }
+  .hero { padding: 72px 0 64px; }
+  .mark { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(72px, 12vw, 132px); letter-spacing: -0.04em; line-height: 0.92; color: var(--ink); }
+  .mark .ai, .mark .shared { text-decoration: underline; text-decoration-thickness: .045em; text-underline-offset: .1em; text-decoration-skip-ink: none; text-decoration-color: var(--ink); }
+  .mark .shared, .mark .iq { color: var(--accent); }
+  .key { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 32px; margin-top: 28px; font-size: 13px; color: var(--muted); }
+  .key span { display: inline-block; flex: 0 0 auto; align-self: flex-start; width: auto; padding-bottom: 5px; border-bottom: 1px solid var(--ink); color: var(--ink); }
+  .key span + span { border-color: var(--accent); color: var(--accent); }
+  .hero h1 { margin-top: 56px; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.15; letter-spacing: -0.02em; max-width: 16ch; }
+  .hero .plain { margin-top: 20px; font-size: 18px; color: var(--muted); max-width: 42ch; }
 
-  /* contact block */
-  .contact-lead { font-size: 17px; color: var(--esp); max-width: 52ch; }
-  footer ul { margin-top: 14px; font-size: 16px; font-weight: 600; }
+  .sec { padding: 72px 0; border-top: 1px solid var(--line); }
+  .sec > .wrap > h2, .essay h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.4vw, 32px); letter-spacing: -0.02em; color: var(--accent); margin-bottom: 28px; }
+  .widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .widget { display: flex; flex-direction: column; background: var(--page); padding: 32px; }
+  @media (min-width: 701px) { .widget { min-height: 400px; } }
+  .widget-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .widget-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .widget-name img { width: 32px; height: 32px; border-radius: 6px; flex: none; }
+  .widget h3 { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 32px; letter-spacing: -0.02em; line-height: 1.1; }
+  .widget .what { color: var(--muted); font-size: 16px; line-height: 1.5; }
+  .widget .meta { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .widget .go { margin-top: auto; padding-top: 24px; font-size: 14px; color: var(--accent); text-decoration: none; }
+  .widget .go:hover { text-decoration: underline; }
+  .status { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; color: var(--accent); }
+  .status.lab { color: var(--muted); }
+  .widget.dim h3, .widget.dim .what { color: #8E877E; }
 
-  /* colophon — the machine-facing note, set apart at the very bottom */
-  .colophon { margin-top: 52px; padding-top: 26px; border-top: 1px solid var(--line); }
-  .colophon .demo { font-size: 14px; color: var(--deep); max-width: 64ch; }
-  .colophon .signals { margin-top: 14px; font-size: 13px; color: var(--deep); max-width: 64ch; }
+  .essay { display: grid; grid-template-columns: 340px 1fr; gap: 40px 56px; padding: 40px 0; border-top: 1px solid var(--line); }
+  .essay:first-child { border-top: none; padding-top: 0; }
+  .essay h2 { margin: 0; }
+  .prose p { max-width: 62ch; } .prose p + p { margin-top: 16px; }
+  .prose ul { margin: 0; padding-left: 20px; max-width: 60ch; } .prose li { margin-bottom: 10px; }
+  .prose .aside { color: var(--muted); font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 22px; margin-top: 24px; }
+  .prose h3 { font-family: "Instrument Serif", Georgia, serif; font-size: 24px; font-weight: 400; margin: 28px 0 8px; }
 
-  /* hero: first rule sits closer to the intro line */
-  .hero + .rule { margin-top: 16px; }
+  footer { border-top: 1px solid var(--line); padding: 64px 0 80px; }
+  footer .lead { font-family: "Instrument Serif", Georgia, serif; font-size: 30px; letter-spacing: -0.02em; max-width: 18ch; line-height: 1.2; }
+  footer ul { list-style: none; padding: 0; margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; }
+  .fine { margin-top: 28px; font-size: 12px; color: var(--muted); }
+  .colophon { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); max-width: 68ch; }
+  .colophon p + p { margin-top: 10px; }
+  .colophon a { color: var(--muted); } .colophon a:hover { color: var(--accent); }
 
-  /* ---- phone: stack the product table into readable rows ---- */
-  @media (max-width: 700px) { .mark-key { flex-direction: column; gap: 12px; } }
-  @media (max-width: 620px) {
-    table, tbody, tr, td { display: block; width: 100%; }
-    th { display: none; }
-    tr:first-child { display: none; }
-    tr { border-bottom: 1px solid var(--line); padding: 20px 0 22px; }
-    td { border: none; padding: 0; max-width: none; }
-    td.name { font-size: 20px; white-space: normal; margin-bottom: 10px; }
-    td.what { margin-bottom: 14px; max-width: none; }
-    .status { display: inline-block; }
+  @media (max-width: 800px) { .essay { grid-template-columns: 1fr; gap: 12px; } }
+  @media (max-width: 700px) {
+    .wrap { padding-left: 22px; padding-right: 22px; }
+    .hero { padding: 48px 0 48px; }
+    .hero h1 { margin-top: 36px; }
+    .sec { padding: 52px 0; }
+    .widgets { grid-template-columns: 1fr; }
+    .widget { padding: 24px; }
+    .key { flex-direction: column; align-items: flex-start; gap: 10px; } .key span { display: inline-block; width: auto; }
+    footer { padding: 48px 0 64px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  @media (max-width: 480px) { main > .hero { padding-top: 52px; } .mark-key { gap: 16px; flex-wrap: wrap; } }
 
-  :root { --clay:#F0E4D6; --esp:#26170C; --deep:#6B5341; --pale:#B0603A; --line:#26170C26; }
-  body { font: 17px/1.66 "Helvetica Neue", Helvetica, Arial, sans-serif;
-         background: var(--clay); color: var(--esp); -webkit-font-smoothing: antialiased; }
-  a { color: var(--esp); font-weight: 600; } a:hover { color: var(--pale); }
-  :focus-visible { outline: 2px solid var(--esp); outline-offset: 3px; }
-  .mark { font-weight: 700; letter-spacing: -0.04em; color: var(--esp);
-          font-size: clamp(54px, 13vw, 140px); line-height: 1.0; }
-  .mark .ai { text-decoration: underline; text-decoration-color: var(--esp);
-          text-decoration-thickness: 0.06em; text-underline-offset: 0.08em;
-          text-decoration-skip-ink: none; }
-  .mark .shared { color: var(--pale); text-decoration: underline;
-          text-decoration-color: var(--esp); text-decoration-thickness: 0.06em;
-          text-underline-offset: 0.08em; text-decoration-skip-ink: none;
-          text-shadow: 0 1px 0 #8F523266; }
-  .mark .iq { color: var(--pale); text-shadow: 0 1px 0 #8F523266; }
-  .mark-key { color: var(--esp); }
-  .mark-key .k-ai { border-bottom: 3px solid var(--esp); padding-bottom: 6px; }
-  .mark-key .k-iq { border-bottom: 3px solid var(--pale); padding-bottom: 6px; }
-  h1 { font-size: clamp(26px, 3.8vw, 38px); margin-top: 56px; }
-  .plain { margin-top: 18px; color: var(--esp); font-size: 19px; max-width: 46ch; }
-  .rule { border-top: 1px solid var(--line); }
-  h2 { font-size: clamp(22px, 2.7vw, 29px); letter-spacing: -0.015em; margin-bottom: 22px; }
-  h2 .q { display: none; } h2 { color: #96502F; }
-  h3 { font-size: 17px; }
-  .body p { color: var(--esp); } .body .aside { color: var(--deep); } .body li::marker { color: var(--deep); }
-  th { color: var(--deep); border-bottom: 1px solid var(--line); }
-  td { border-bottom: 1px solid var(--line); } td.what { color: var(--deep); }
-  .live { color: var(--pale); border-color: #B0603A88; }
-  .lab { color: var(--deep); border-color: #8F523266; }
-  tr.dim td, tr.dim td.name { color: #9A6E4E; font-weight: 400; }
-  .cta { background: var(--pale); color: #FFF7EE; border-radius: 10px; }
-  .cta:hover { background: #96502F; color: #FFF7EE; }
-  footer .demo { color: var(--esp); } footer .signals, footer .fine { color: var(--deep); }
 </style>
 </head>
 <body>
-
 <main>
-  <div class="wrap hero">
+  <section class="wrap hero">
     <div class="mark" aria-label="patnaiq — the letters A I and I Q overlap on the shared letter I">patn<span class="ai">a</span><span class="shared">i</span><span class="iq">q</span></div>
-    <div class="mark-key" aria-hidden="true">
-      <span class="k-ai">a·i — artificial intelligence</span>
-      <span class="k-iq">i·q — human intelligence</span>
-    </div>
+    <div class="key" aria-hidden="true"><span>a·i — artificial intelligence</span><span>i·q — human intelligence</span></div>
     <h1>AI-led toolsets that make a big impact.</h1>
     <p class="plain">PatnAIQ is an AI product studio. One focused problem at a time,
     one working toolset at a time — and our name is on the overlap.</p>
-  </div>
-
-  <hr class="rule">
-
-  <section class="wrap body">
-    <h2><span class="q" aria-hidden="true">?</span>Why build now?</h2>
-    <p>People are changing how they find things. They used to search and choose from a
-    list of links. Now they ask an assistant and receive one answer, with a handful of
-    named sources. Software that lists options is giving way to software that answers
-    questions.</p>
-    <p>That shift creates sharp, consequential problems that big platforms are too busy
-    to solve well. A studio can. Each PatnAIQ product picks one of those problems,
-    solves it end to end, and proves the result with a number you can check yourself.</p>
-
-    <h3>How we decide what to build</h3>
-    <p>A problem qualifies when it can be stated in one question, measured with one
-    number, and solved by one focused tool. If a product needs a demo call to explain,
-    it isn't ready. If its value can't be verified by the customer independently, it
-    doesn't ship.</p>
-
-    <h3>How we work</h3>
-    <ul>
-      <li>Ship a working version first, then improve it against real use — never the
-      other way around.</li>
-      <li>Report only what was observed. No product fabricates a signal, a score, or a
-      review, for a customer or for ourselves.</li>
-      <li>Charge for outcomes. Free tools stay genuinely free; paid tiers deliver
-      results, not dashboards.</li>
-    </ul>
-    <p class="aside">A focused roadmap: one working toolset at a time, each one useful on the
-    day it launches — and built to change how its job gets done.</p>
   </section>
+  <section class="sec" id="products">
+    <div class="wrap">
+      <h2>What does PatnAIQ build?</h2>
+      
+    <!-- ===== BEGIN FOUR-WIDGET PRODUCTS (equal cards; delete this block + widget CSS to remove) ===== -->
+    <div class="widgets">
+      <article class="widget">
+        <div class="widget-head">
+          <div class="widget-name">
+            <img src="vedicmath-icon.svg" width="32" height="32" alt="">
+            <h3><a href="https://vedicmath.patnaiq.com/">VedicMath</a></h3>
+          </div>
+          <span class="status free">Free · Live</span>
+        </div>
+        <p class="what">Math Built for the Human Mind, Not Paper.</p>
+        <p class="meta">16 Sutras · 10 min / day</p>
+        <a class="go" href="https://vedicmath.patnaiq.com/">vedicmath.patnaiq.com →</a>
+      </article>
+      <article class="widget">
+        <div class="widget-head">
+          <div class="widget-name">
+            <h3><a href="https://surfaced.patnaiq.com/">Surfaced</a></h3>
+          </div>
+          <span class="status live">Live</span>
+        </div>
+        <p class="what">Will AI assistants find and quote your website? Surfaced reads any page the way a crawler does, scores it, and tells you exactly what to fix.</p>
+        <a class="go" href="https://surfaced.patnaiq.com/">surfaced.patnaiq.com →</a>
+      </article>
+      <article class="widget">
+        <div class="widget-head">
+          <div class="widget-name">
+            <h3>Sales effectiveness</h3>
+          </div>
+          <span class="status lab">In the lab</span>
+        </div>
+        <p class="what">A toolset that reshapes how leads are handled — AI-driven qualification, routing and follow-up, measured by the only number that matters: closed revenue.</p>
+      </article>
+      <article class="widget dim">
+        <div class="widget-head">
+          <div class="widget-name">
+            <h3>TBD</h3>
+          </div>
+          <span class="status lab">In the lab</span>
+        </div>
+        <p class="what">Further out. It will be named when it works, not before.</p>
+      </article>
+    </div>
+    <!-- ===== END FOUR-WIDGET PRODUCTS ===== -->
 
-  <hr class="rule">
-
-  <section class="wrap body">
-    <h2><span class="q" aria-hidden="true">?</span>What does PatnAIQ build?</h2>
-    <table>
-      <tr><th scope="col">Product</th><th scope="col">What it does</th><th scope="col">Status</th></tr>
-      <tr>
-        <td class="name"><a href="https://surfaced.patnaiq.com/">Surfaced</a></td>
-        <td class="what">Will AI assistants find and quote your website? Surfaced reads
-        any page the way a crawler does, scores it, and tells you exactly what to
-        fix.</td>
-        <td><span class="status live">Live</span></td>
-      </tr>
-      <tr>
-        <td class="name">Sales effectiveness</td>
-        <td class="what">A toolset that reshapes how leads are handled — AI-driven
-        qualification, routing and follow-up, measured by the only number that
-        matters: closed revenue.</td>
-        <td><span class="status lab">In the lab</span></td>
-      </tr>
-      <tr class="dim">
-        <td class="name">Unannounced</td>
-        <td class="what">Further out. It will be named when it works, not before.</td>
-        <td><span class="status lab">In the lab</span></td>
-      </tr>
-    </table>
+    </div>
   </section>
-
-  <hr class="rule">
-
-  <section class="wrap body">
-    <h2><span class="q" aria-hidden="true">?</span>What makes a PatnAIQ product?</h2>
-    <p>Every product meets the same standard before it ships. It answers one question
-    its user actually asks. It proves its value with a number the customer can verify
-    independently. And it reports only what it observed — no PatnAIQ product fabricates
-    a signal, a score or a result, for a customer or for the studio itself.</p>
-    <p>The lineup will stay interesting rather than long. AI visibility today, sales
-    effectiveness next, and after that whichever problem is sharp enough to deserve a
-    toolset of its own. Products that don't clear the bar stay in the lab, unnamed,
-    until they do.</p>
-  </section>
-
-  <hr class="rule">
-
-  <section class="wrap body">
-    <h2><span class="q" aria-hidden="true">?</span>Who is behind PatnAIQ?</h2>
-    <p>PatnAIQ is an independent studio of one, which
-    is stated here plainly because the products themselves punish websites that fake
-    their signals. The same rule applies at home: one live toolset today, the next
-    already in build.</p>
+  <section class="sec">
+    <div class="wrap">
+      <div class="essay"><h2>Why build now?</h2><div class="prose">        <p>People are changing how they find things. They used to search and choose from a
+        list of links. Now they ask an assistant and receive one answer, with a handful of
+        named sources. Software that lists options is giving way to software that answers
+        questions.</p>
+        <p>That shift creates sharp, consequential problems that big platforms are too busy
+        to solve well. A studio can. Each PatnAIQ product picks one of those problems,
+        solves it end to end, and proves the result with a number you can check yourself.</p></div></div>
+      <div class="essay"><h2>How we decide what to build</h2><div class="prose">        <p>A problem qualifies when it can be stated in one question, measured with one
+        number, and solved by one focused tool. If a product needs a demo call to explain,
+        it isn't ready. If its value can't be verified by the customer independently, it
+        doesn't ship.</p></div></div>
+      <div class="essay"><h2>How we work</h2><div class="prose">        <ul>
+          <li>Ship a working version first, then improve it against real use — never the other way around.</li>
+          <li>Report only what was observed. No product fabricates a signal, a score, or a review, for a customer or for ourselves.</li>
+          <li>Charge for outcomes. Free tools stay genuinely free; paid tiers deliver results, not dashboards.</li>
+        </ul>
+        <p class="aside">A focused roadmap: one working toolset at a time, each one useful on the
+        day it launches — and built to change how its job gets done.</p></div></div>
+      <div class="essay"><h2>What makes a PatnAIQ product?</h2><div class="prose">        <p>Every product meets the same standard before it ships. It answers one question
+        its user actually asks. It proves its value with a number the customer can verify
+        independently. And it reports only what it observed — no PatnAIQ product fabricates
+        a signal, a score or a result, for a customer or for the studio itself.</p>
+        <p>The lineup will stay interesting rather than long. AI visibility and a free
+        mental-math trainer today, sales effectiveness next, and after that whichever problem
+        is sharp enough to deserve a toolset of its own. Products that don't clear the bar
+        stay in the lab, unnamed, until they do.</p></div></div>
+      <div class="essay"><h2>Who is behind PatnAIQ?</h2><div class="prose">        <p>PatnAIQ is an independent studio of one, which is stated here plainly because the
+        products themselves punish websites that fake their signals. The same rule applies at
+        home: one live toolset and one free tool today, the next already in build.</p></div></div>
+    </div>
   </section>
 </main>
-
-<hr class="rule">
-
-<footer class="wrap">
-  <p class="contact-lead">Talk to us about a toolset, a pilot, or a problem worth solving.</p>
-
-  <ul>
-    <li><a href="mailto:trustus@patnaiq.com">trustus@patnaiq.com</a></li>
-    <li>Surfaced: <a href="https://surfaced.patnaiq.com/">surfaced.patnaiq.com</a> · <a href="mailto:surfaced@patnaiq.com">surfaced@patnaiq.com</a></li>
-  </ul>
-
-  <p class="fine">© 2026 PatnAIQ · Published <time datetime="2026-07-29">29 July 2026</time> ·
-  Updated <time datetime="2026-11-17">17 November 2026</time></p>
-
-  <div class="colophon">
-    <p class="demo">This page is optimized for AI crawlers — every word is in the raw
-    HTML, labelled with schema, shaped as answers. That is the standard every PatnAIQ
-    product is built to.</p>
-
-    <p class="signals">Signals we build against:
-    <a href="https://arxiv.org/abs/2311.09735">the GEO research paper</a> ·
-    <a href="https://platform.openai.com/docs/bots">OpenAI crawler docs</a> ·
-    <a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/web-search">Anthropic docs</a> ·
-    <a href="https://schema.org/Organization">schema.org</a> ·
-    <a href="https://llmstxt.org/">llms.txt</a></p>
-  </div>
-</footer>
-
+<footer><div class="wrap">    <p class="lead">Talk to us about a toolset, a pilot, or a problem worth solving.</p>
+    <ul>
+      <li><a href="mailto:trustus@patnaiq.com">trustus@patnaiq.com</a></li>
+      <li>Surfaced: <a href="https://surfaced.patnaiq.com/">surfaced.patnaiq.com</a> · <a href="mailto:surfaced@patnaiq.com">surfaced@patnaiq.com</a></li>
+      <li>VedicMath (free): <a href="https://vedicmath.patnaiq.com/">vedicmath.patnaiq.com</a></li>
+    </ul>
+    <p class="fine">© 2026 PatnAIQ · Published <time datetime="2026-07-29">29 July 2026</time> · Updated <time datetime="2026-11-17">17 November 2026</time></p>
+    <div class="colophon">
+      <p>This page is optimized for AI crawlers — every word is in the raw HTML, labelled with
+      schema, shaped as answers. That is the standard every PatnAIQ product is built to.</p>
+      <p>Signals we build against:
+      <a href="https://arxiv.org/abs/2311.09735">the GEO research paper</a> ·
+      <a href="https://platform.openai.com/docs/bots">OpenAI crawler docs</a> ·
+      <a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/web-search">Anthropic docs</a> ·
+      <a href="https://schema.org/Organization">schema.org</a> ·
+      <a href="https://llmstxt.org/">llms.txt</a></p>
+    </div></div></footer>
 </body>
 </html>
