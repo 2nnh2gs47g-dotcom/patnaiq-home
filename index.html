@@ -128,7 +128,7 @@
   @media (min-width: 701px) { .widget { min-height: 400px; } }
   .widget-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
   .widget-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .widget-name img { width: 32px; height: 32px; border-radius: 6px; flex: none; }
+  .widget-name img { width: 40px; height: 40px; border-radius: 8px; flex: none; object-fit: cover; }
   .widget h3 { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 32px; letter-spacing: -0.02em; line-height: 1.1; }
   .widget .what { color: var(--muted); font-size: 16px; line-height: 1.5; }
   .widget .meta { margin-top: 8px; font-size: 13px; color: var(--muted); }
@@ -137,6 +137,59 @@
   .status { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; color: var(--accent); }
   .status.lab { color: var(--muted); }
   .widget.dim h3, .widget.dim .what { color: #8E877E; }
+
+  /* Per-site widget color schemes (scoped to the product cards only) */
+  .widget-vedic {
+    background: #F7F3EA;
+    color: #2A241C;
+  }
+  .widget-vedic h3, .widget-vedic h3 a { color: #2A241C; }
+  .widget-vedic h3 a:hover { color: #9A4519; }
+  .widget-vedic .what { color: #6F6558; }
+  .widget-vedic .meta { color: #3E6B62; }
+  .widget-vedic .go, .widget-vedic .go:hover { color: #9A4519; }
+  .widget-vedic .status { color: #9A4519; }
+  .widget-vedic :focus-visible { outline-color: #C45C26; }
+
+  .widget-surfaced {
+    background: #14112e;
+    color: #f7f6fc;
+  }
+  .widget-surfaced h3 {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.25;
+  }
+  .widget-surfaced h3 a { color: #f7f6fc; text-decoration: none; }
+  .widget-surfaced h3 .faced { color: #67e8f9; }
+  .widget-surfaced h3 a:hover { color: #f7f6fc; }
+  .widget-surfaced h3 a:hover .faced { color: #a78bfa; }
+  .widget-surfaced .what { color: #b6b2d8; }
+  .widget-surfaced .meta { color: #b6b2d8; }
+  .widget-surfaced .go, .widget-surfaced .go:hover { color: #67e8f9; }
+  .widget-surfaced .status { color: #67e8f9; }
+  .widget-surfaced :focus-visible { outline-color: #67e8f9; }
+
+  .widget-sales {
+    background: #12231C;
+    color: #E7EFE8;
+  }
+  .widget-sales h3 { color: #E7EFE8; }
+  .widget-sales .what { color: #8A9E90; }
+  .widget-sales .meta { color: #8A9E90; }
+  .widget-sales .status, .widget-sales .status.lab { color: #C6B15A; }
+
+  .widget-tbd {
+    background: #151311;
+    color: #B3ACA2;
+  }
+  .widget-tbd h3, .widget.dim.widget-tbd h3 { color: #B3ACA2; }
+  .widget-tbd .what, .widget.dim.widget-tbd .what { color: #8A837A; }
+  .widget-tbd .meta, .widget.dim.widget-tbd .meta { color: #8A837A; }
+  .widget-tbd .status, .widget-tbd .status.lab { color: #8A837A; }
 
   .essay { display: grid; grid-template-columns: 340px 1fr; gap: 40px 56px; padding: 40px 0; border-top: 1px solid var(--line); }
   .essay:first-child { border-top: none; padding-top: 0; }
@@ -162,6 +215,7 @@
     .sec { padding: 52px 0; }
     .widgets { grid-template-columns: 1fr; }
     .widget { padding: 24px; }
+    .widget-surfaced h3 { font-size: 18px; letter-spacing: 0.1em; }
     .key { flex-direction: column; align-items: flex-start; gap: 10px; } .key span { display: inline-block; width: auto; }
     footer { padding: 48px 0 64px; }
   }
@@ -184,45 +238,52 @@
       
     <!-- ===== BEGIN FOUR-WIDGET PRODUCTS (equal cards; delete this block + widget CSS to remove) ===== -->
     <div class="widgets">
-      <article class="widget">
+      <article class="widget widget-vedic">
         <div class="widget-head">
           <div class="widget-name">
-            <img src="vedicmath-icon.svg" width="32" height="32" alt="">
+            <img src="vedicmath-icon.svg" width="40" height="40" alt="">
             <h3><a href="https://vedicmath.patnaiq.com/">VedicMath</a></h3>
           </div>
           <span class="status free">Free · Live</span>
         </div>
         <p class="what">Math Built for the Human Mind, Not Paper.</p>
         <p class="meta">16 Sutras · 10 min / day</p>
+        <p class="meta">A free practice app with one-line mental methods, a lesson path and a ten-minute daily sprint. Progress is saved on the device.</p>
         <a class="go" href="https://vedicmath.patnaiq.com/">vedicmath.patnaiq.com →</a>
       </article>
-      <article class="widget">
+      <article class="widget widget-surfaced">
         <div class="widget-head">
           <div class="widget-name">
-            <h3><a href="https://surfaced.patnaiq.com/">Surfaced</a></h3>
+            <img src="surfaced-icon.png" width="40" height="40" alt="">
+            <h3><a href="https://surfaced.patnaiq.com/">Sur<span class="faced">faced</span></a></h3>
           </div>
           <span class="status live">Live</span>
         </div>
         <p class="what">Will AI assistants find and quote your website? Surfaced reads any page the way a crawler does, scores it, and tells you exactly what to fix.</p>
+        <p class="meta">Free score out of 100 in about ten seconds, no signup. The $19.99 report is a prioritised list of fixes.</p>
         <a class="go" href="https://surfaced.patnaiq.com/">surfaced.patnaiq.com →</a>
       </article>
-      <article class="widget">
+      <article class="widget widget-sales">
         <div class="widget-head">
           <div class="widget-name">
+            <img src="sales-icon.svg" width="40" height="40" alt="">
             <h3>Sales effectiveness</h3>
           </div>
           <span class="status lab">In the lab</span>
         </div>
         <p class="what">A toolset that reshapes how leads are handled — AI-driven qualification, routing and follow-up, measured by the only number that matters: closed revenue.</p>
+        <p class="meta">Next in the studio. Still in the lab — no link until it ships.</p>
       </article>
-      <article class="widget dim">
+      <article class="widget dim widget-tbd">
         <div class="widget-head">
           <div class="widget-name">
+            <img src="tbd-icon.svg" width="40" height="40" alt="">
             <h3>TBD</h3>
           </div>
           <span class="status lab">In the lab</span>
         </div>
         <p class="what">Further out. It will be named when it works, not before.</p>
+        <p class="meta">Products that don't clear the bar stay in the lab, unnamed, until they do.</p>
       </article>
     </div>
     <!-- ===== END FOUR-WIDGET PRODUCTS ===== -->
