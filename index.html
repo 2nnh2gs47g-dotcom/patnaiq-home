@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PatnAIQ — an AI product studio</title>
 <meta name="description" content="PatnAIQ is an AI product studio building AI-led toolsets that make a big impact. One focused problem at a time, one working toolset at a time.">
 <meta name="author" content="PatnAIQ">
@@ -100,9 +100,10 @@
     --free-ink: #E8C9A8;
   }
   * { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
-    font: 17px/1.65 Inter, "Helvetica Neue", Arial, sans-serif;
+    font: 17px/1.7 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.006em;
+    -webkit-tap-highlight-color: rgba(225, 195, 153, 0.18);
     background: var(--page); color: var(--ink);
     -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
@@ -110,29 +111,42 @@
   a:hover { color: var(--accent); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   ::selection { background: #3A3228; color: var(--accent); }
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 40px; }
-  .hero { padding: 72px 0 64px; }
-  .mark { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(72px, 12vw, 132px); letter-spacing: -0.04em; line-height: 0.92; color: var(--ink); }
+  /* Side padding is set per side so it can respect notches (safe-area insets). Never flush to the edge. */
+  .wrap { max-width: 1200px; margin: 0 auto; padding-left: max(clamp(22px, 4vw, 40px), env(safe-area-inset-left)); padding-right: max(clamp(22px, 4vw, 40px), env(safe-area-inset-right)); }
+  /* Vertical padding only: the old `padding: 72px 0 64px` here zeroed the .wrap side padding on the hero. */
+  .hero { padding-top: clamp(28px, 3.6vw, 44px); padding-bottom: clamp(24px, 3vw, 36px); }
+  .mark { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(68px, 8.5vw, 104px); letter-spacing: -0.03em; line-height: 0.95; color: var(--ink); }
   .mark .ai, .mark .shared { text-decoration: underline; text-decoration-thickness: .045em; text-underline-offset: .1em; text-decoration-skip-ink: none; text-decoration-color: var(--ink); }
   .mark .shared, .mark .iq { color: var(--accent); }
-  .key { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 32px; margin-top: 28px; font-size: 13px; color: var(--muted); }
+  .key { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 28px; margin-top: 18px; font-size: 13px; letter-spacing: 0.02em; color: var(--muted); }
   .key span { display: inline-block; flex: 0 0 auto; align-self: flex-start; width: auto; padding-bottom: 5px; border-bottom: 1px solid var(--ink); color: var(--ink); }
   .key span + span { border-color: var(--accent); color: var(--accent); }
-  .hero h1 { margin-top: 56px; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.15; letter-spacing: -0.02em; max-width: 16ch; }
-  .hero .plain { margin-top: 20px; font-size: 18px; color: var(--muted); max-width: 42ch; }
+  .hero h1 { margin-top: 32px; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(32px, 3.8vw, 46px); line-height: 1.18; letter-spacing: 0.005em; max-width: 20ch; text-wrap: balance; }
+  .hero .plain { margin-top: 14px; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 58ch; }
+  /* Desktop: mark + key on the left, headline + intro on the right, so the first fold is not half empty. */
+  @media (min-width: 861px) {
+    .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(40px, 5vw, 80px); align-items: start; }
+    .hero .mark { grid-column: 1; grid-row: 1; }
+    .hero .key { grid-column: 1; grid-row: 2; }
+    .hero h1 { grid-column: 2; grid-row: 1; margin-top: 0; align-self: end; max-width: 22ch; }
+    .hero .plain { grid-column: 2; grid-row: 2; margin-top: 18px; }
+  }
 
-  .sec { padding: 72px 0; border-top: 1px solid var(--line); }
-  .sec > .wrap > h2, .essay h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.4vw, 32px); letter-spacing: -0.02em; color: var(--accent); margin-bottom: 28px; }
+  .sec { padding: clamp(28px, 3.2vw, 40px) 0; border-top: 1px solid var(--line); }
+  .sec > .wrap > h2, .essay h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.4vw, 32px); line-height: 1.2; letter-spacing: 0.005em; color: var(--accent); margin-bottom: 16px; text-wrap: balance; }
   .widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .widget { display: flex; flex-direction: column; background: var(--page); padding: 32px; }
-  @media (min-width: 701px) { .widget { min-height: 400px; } }
-  .widget-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .widget { display: flex; flex-direction: column; background: var(--page); padding: 26px 30px 18px; }
+  @media (min-width: 701px) { .widget { min-height: 250px; } }
+  .widget-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .widget-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .widget-name img { width: 40px; height: 40px; border-radius: 8px; flex: none; object-fit: cover; }
-  .widget h3 { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 32px; letter-spacing: -0.02em; line-height: 1.1; }
-  .widget .what { color: var(--muted); font-size: 16px; line-height: 1.5; }
-  .widget .meta { margin-top: 8px; font-size: 13px; color: var(--muted); }
-  .widget .go { margin-top: auto; padding-top: 24px; font-size: 14px; color: var(--accent); text-decoration: none; }
+  .widget h3 { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 30px; letter-spacing: 0.005em; line-height: 1.1; }
+  /* 44px tap target without changing layout: padding grown, margin pulled back */
+  .widget h3 a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  .widget .what { color: var(--muted); font-size: 16px; line-height: 1.55; }
+  .widget .meta { margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+  .widget p:last-of-type { margin-bottom: 8px; }
+  .widget .go { margin-top: auto; display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; font-size: 14px; color: var(--accent); text-decoration: none; }
   .widget .go:hover { text-decoration: underline; }
   .status { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; color: var(--accent); }
   .status.lab { color: var(--muted); }
@@ -191,33 +205,45 @@
   .widget-tbd .meta, .widget.dim.widget-tbd .meta { color: #8A837A; }
   .widget-tbd .status, .widget-tbd .status.lab { color: #8A837A; }
 
-  .essay { display: grid; grid-template-columns: 340px 1fr; gap: 40px 56px; padding: 40px 0; border-top: 1px solid var(--line); }
+  .essay { display: grid; grid-template-columns: 300px 1fr; gap: 24px 48px; padding: 28px 0; border-top: 1px solid var(--line); }
   .essay:first-child { border-top: none; padding-top: 0; }
   .essay h2 { margin: 0; }
-  .prose p { max-width: 62ch; } .prose p + p { margin-top: 16px; }
-  .prose ul { margin: 0; padding-left: 20px; max-width: 60ch; } .prose li { margin-bottom: 10px; }
+  .prose p { max-width: 70ch; } .prose p + p { margin-top: 16px; }
+  .prose ul { margin: 0; padding-left: 20px; max-width: 68ch; } .prose li { margin-bottom: 10px; }
   .prose .aside { color: var(--muted); font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 22px; margin-top: 24px; }
   .prose h3 { font-family: "Instrument Serif", Georgia, serif; font-size: 24px; font-weight: 400; margin: 28px 0 8px; }
 
-  footer { border-top: 1px solid var(--line); padding: 64px 0 80px; }
-  footer .lead { font-family: "Instrument Serif", Georgia, serif; font-size: 30px; letter-spacing: -0.02em; max-width: 18ch; line-height: 1.2; }
-  footer ul { list-style: none; padding: 0; margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; }
-  .fine { margin-top: 28px; font-size: 12px; color: var(--muted); }
-  .colophon { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); max-width: 68ch; }
+  footer { border-top: 1px solid var(--line); padding: clamp(36px, 4vw, 48px) 0 calc(clamp(40px, 5vw, 56px) + env(safe-area-inset-bottom)); }
+  footer .lead { font-family: "Instrument Serif", Georgia, serif; font-size: 30px; letter-spacing: 0.005em; max-width: 22ch; line-height: 1.2; text-wrap: balance; }
+  footer ul { list-style: none; padding: 0; margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 16px; }
+  footer ul a { display: inline-block; padding: 9px 0; margin: -9px 0; }
+  .fine { margin-top: 20px; font-size: 12.5px; color: var(--muted); }
+  .colophon { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); max-width: 68ch; }
   .colophon p + p { margin-top: 10px; }
   .colophon a { color: var(--muted); } .colophon a:hover { color: var(--accent); }
 
-  @media (max-width: 800px) { .essay { grid-template-columns: 1fr; gap: 12px; } }
+  @media (max-width: 800px) { .essay { grid-template-columns: 1fr; gap: 10px; } }
   @media (max-width: 700px) {
-    .wrap { padding-left: 22px; padding-right: 22px; }
-    .hero { padding: 48px 0 48px; }
-    .hero h1 { margin-top: 36px; }
-    .sec { padding: 52px 0; }
+    .hero { padding-top: 28px; padding-bottom: 28px; }
+    .mark { font-size: clamp(68px, 19vw, 84px); }
+    .hero h1 { margin-top: 24px; font-size: 32px; }
+    .hero .plain { font-size: 17px; margin-top: 12px; }
+    .sec { padding: 32px 0; }
+    .sec > .wrap > h2, .essay h2 { margin-bottom: 16px; }
+    .essay h2 { margin-bottom: 0; }
     .widgets { grid-template-columns: 1fr; }
-    .widget { padding: 24px; }
+    .widget { padding: 22px 20px 12px; }
+    .widget .meta { font-size: 14px; }
     .widget-surfaced h3 { font-size: 18px; letter-spacing: 0.1em; }
     .key { flex-direction: column; align-items: flex-start; gap: 10px; } .key span { display: inline-block; width: auto; }
-    footer { padding: 48px 0 64px; }
+    .essay { padding: 22px 0; }
+    footer { padding-top: 32px; }
+    footer .lead { font-size: 28px; }
+    footer ul { gap: 14px 24px; }
+    .fine { font-size: 13px; }
+    .colophon { font-size: 14px; }
+    .colophon p + p { line-height: 2; }
+    .colophon a { display: inline-block; padding: 9px 0; margin: -9px 0; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
