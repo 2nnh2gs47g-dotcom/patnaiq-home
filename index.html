@@ -154,16 +154,16 @@
 
   /* Per-site widget color schemes (scoped to the product cards only) */
   .widget-vedic {
-    background: #F7F3EA;
-    color: #2A241C;
+    background: #24180F;
+    color: #F7F3EA;
   }
-  .widget-vedic h3, .widget-vedic h3 a { color: #2A241C; }
-  .widget-vedic h3 a:hover { color: #9A4519; }
-  .widget-vedic .what { color: #6F6558; }
-  .widget-vedic .meta { color: #3E6B62; }
-  .widget-vedic .go, .widget-vedic .go:hover { color: #9A4519; }
-  .widget-vedic .status { color: #9A4519; }
-  .widget-vedic :focus-visible { outline-color: #C45C26; }
+  .widget-vedic h3, .widget-vedic h3 a { color: #F7F3EA; }
+  .widget-vedic h3 a:hover { color: #E8A06A; }
+  .widget-vedic .what { color: #E6D9C8; }
+  .widget-vedic .meta { color: #D4C4B0; }
+  .widget-vedic .go, .widget-vedic .go:hover { color: #E8A06A; }
+  .widget-vedic .status { color: #E8A06A; }
+  .widget-vedic :focus-visible { outline-color: #E8A06A; }
 
   .widget-surfaced {
     background: #14112e;
@@ -196,14 +196,20 @@
   .widget-sales .meta { color: #8A9E90; }
   .widget-sales .status, .widget-sales .status.lab { color: #C6B15A; }
 
-  .widget-tbd {
-    background: #151311;
-    color: #B3ACA2;
+  .widget-clavis { position: relative; cursor: pointer; }
+  .widget-clavis .card-hit { position: absolute; inset: 0; z-index: 1; }
+  .widget-clavis h3 a, .widget-clavis .go { position: relative; z-index: 2; }
+  .widget-clavis {
+    background: #16181D;
+    color: #F2EEE6;
   }
-  .widget-tbd h3, .widget.dim.widget-tbd h3 { color: #B3ACA2; }
-  .widget-tbd .what, .widget.dim.widget-tbd .what { color: #8A837A; }
-  .widget-tbd .meta, .widget.dim.widget-tbd .meta { color: #8A837A; }
-  .widget-tbd .status, .widget-tbd .status.lab { color: #8A837A; }
+  .widget-clavis h3 { color: #F2EEE6; letter-spacing: 0.04em; }
+  .widget-clavis h3 a { color: #F2EEE6; }
+  .widget-clavis h3 a:hover { color: #E8A33D; }
+  .widget-clavis .go, .widget-clavis .go:hover { color: #E8A33D; }
+  .widget-clavis .what { color: #E8A33D; }
+  .widget-clavis .meta { color: #C8C2B6; }
+  .widget-clavis .status, .widget-clavis .status.lab { color: #E8A33D; }
 
   .essay { display: grid; grid-template-columns: 300px 1fr; gap: 24px 48px; padding: 28px 0; border-top: 1px solid var(--line); }
   .essay:first-child { border-top: none; padding-top: 0; }
@@ -264,18 +270,18 @@
       
     <!-- ===== BEGIN FOUR-WIDGET PRODUCTS (equal cards; delete this block + widget CSS to remove) ===== -->
     <div class="widgets">
-      <article class="widget widget-vedic">
+      <article class="widget widget-clavis">
+        <a class="card-hit" href="mailto:trustus@patnaiq.com?subject=Clavis" aria-label="Email us about Clavis"></a>
         <div class="widget-head">
           <div class="widget-name">
-            <img src="vedicmath-icon.svg" width="40" height="40" alt="">
-            <h3><a href="https://vedicmath.patnaiq.com/">VedicMath</a></h3>
+            <img src="clavis-icon.svg" width="40" height="40" alt="">
+            <h3><a href="mailto:trustus@patnaiq.com?subject=Clavis">Clavis</a></h3>
           </div>
-          <span class="status free">Free · Live</span>
+          <span class="status lab">In the lab</span>
         </div>
-        <p class="what">Math Built for the Human Mind, Not Paper.</p>
-        <p class="meta">16 Sutras · 10 min / day</p>
-        <p class="meta">A free practice app with one-line mental methods, a lesson path and a ten-minute daily sprint. Progress is saved on the device.</p>
-        <a class="go" href="https://vedicmath.patnaiq.com/">vedicmath.patnaiq.com →</a>
+        <p class="what">Enterprise AI, without the enterprise price tag.</p>
+        <p class="meta">Ready-to-run AI jobs for plant, finance and people teams at mid-size companies. Still in the lab, no link until it ships.</p>
+        <a class="go" href="mailto:trustus@patnaiq.com?subject=Clavis">Email us about Clavis →</a>
       </article>
       <article class="widget widget-surfaced">
         <div class="widget-head">
@@ -289,6 +295,19 @@
         <p class="meta">Free score out of 100 in about ten seconds, no signup. The $19.99 report is a prioritised list of fixes.</p>
         <a class="go" href="https://surfaced.patnaiq.com/">surfaced.patnaiq.com →</a>
       </article>
+      <article class="widget widget-vedic">
+        <div class="widget-head">
+          <div class="widget-name">
+            <img src="vedicmath-icon.svg" width="40" height="40" alt="">
+            <h3><a href="https://vedicmath.patnaiq.com/">VedicMath</a></h3>
+          </div>
+          <span class="status free">Free · Live</span>
+        </div>
+        <p class="what">Math Built for the Human Mind, Not Paper.</p>
+        <p class="meta">16 Sutras · 10 min / day</p>
+        <p class="meta">A free practice app with one-line mental methods, a lesson path and a ten-minute daily sprint. Progress is saved on the device.</p>
+        <a class="go" href="https://vedicmath.patnaiq.com/">vedicmath.patnaiq.com →</a>
+      </article>
       <article class="widget widget-sales">
         <div class="widget-head">
           <div class="widget-name">
@@ -299,17 +318,6 @@
         </div>
         <p class="what">A toolset that reshapes how leads are handled — AI-driven qualification, routing and follow-up, measured by the only number that matters: closed revenue.</p>
         <p class="meta">Next in the studio. Still in the lab — no link until it ships.</p>
-      </article>
-      <article class="widget dim widget-tbd">
-        <div class="widget-head">
-          <div class="widget-name">
-            <img src="tbd-icon.svg" width="40" height="40" alt="">
-            <h3>TBD</h3>
-          </div>
-          <span class="status lab">In the lab</span>
-        </div>
-        <p class="what">Further out. It will be named when it works, not before.</p>
-        <p class="meta">Products that don't clear the bar stay in the lab, unnamed, until they do.</p>
       </article>
     </div>
     <!-- ===== END FOUR-WIDGET PRODUCTS ===== -->
