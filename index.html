@@ -4,20 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PatnAIQ — an AI product studio</title>
-<meta name="description" content="PatnAIQ is an AI product studio building AI-led toolsets that make a big impact. One focused problem at a time, one working toolset at a time.">
+<meta name="description" content="PatnAIQ is an AI product studio building AI-led toolsets that make a big impact, including Clavis by PATNAIQ for SMB and mid-market AI workflows.">
 <meta name="author" content="PatnAIQ">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://patnaiq.com/">
+<!-- Google Search Console HTML-tag verification: when a token is issued, add
+     <meta name="google-site-verification" content="TOKEN"> here. -->
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="PatnAIQ">
 <meta property="og:title" content="PatnAIQ — an AI product studio">
-<meta property="og:description" content="An AI product studio building AI-led toolsets that make a big impact. One focused problem at a time, one working toolset at a time.">
+<meta property="og:description" content="An AI product studio building AI-led toolsets that make a big impact, including Clavis by PATNAIQ for SMB and mid-market AI workflows.">
 <meta property="og:image" content="https://patnaiq.com/og.svg">
+<meta property="og:image:alt" content="PatnAIQ — an AI product studio">
 <meta property="og:url" content="https://patnaiq.com/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PatnAIQ — an AI product studio">
+<meta name="twitter:description" content="An AI product studio building AI-led toolsets that make a big impact, including Clavis by PATNAIQ for SMB and mid-market AI workflows.">
+<meta name="twitter:image" content="https://patnaiq.com/og.svg">
+<meta name="twitter:image:alt" content="PatnAIQ — an AI product studio">
 <meta property="article:published_time" content="2026-07-29">
-<meta property="article:modified_time" content="2026-07-29">
+<meta property="article:modified_time" content="2026-12-24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,6 +35,7 @@
       "@type": "Organization",
       "@id": "https://patnaiq.com/#org",
       "name": "PatnAIQ",
+      "alternateName": "PATNAIQ",
       "url": "https://patnaiq.com/",
       "description": "An AI product studio building focused, working AI tools.",
       "email": "trustus@patnaiq.com",
@@ -39,6 +49,16 @@
       "@id": "https://patnaiq.com/#website",
       "name": "PatnAIQ",
       "url": "https://patnaiq.com/",
+      "publisher": { "@id": "https://patnaiq.com/#org" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://patnaiq.com/clavis#software",
+      "name": "Clavis by PATNAIQ",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://patnaiq.com/clavis",
+      "description": "Clavis by PATNAIQ is a ready-to-run AI workflow toolkit for SMB and mid-market teams, with 377 workflows across manufacturing, multi-unit restaurants, and distribution, plus finance, operations, and customer-facing work with human-in-the-loop review.",
       "publisher": { "@id": "https://patnaiq.com/#org" }
     },
     {
@@ -68,7 +88,7 @@
           "@type": "Question",
           "name": "What does PatnAIQ build?",
           "acceptedAnswer": { "@type": "Answer", "text":
-            "PatnAIQ builds AI-led toolsets that make a big impact. The first, Surfaced, is an AI visibility platform, live today. VedicMath, a free Vedic mental-math practice app, is also live. A sales effectiveness toolset that reshapes how leads are handled is in development, with more to follow." }
+            "PatnAIQ builds AI-led toolsets that make a big impact. Clavis by PATNAIQ is a ready-to-run AI workflow toolkit for SMB and mid-market teams, currently in the lab. Surfaced is an AI visibility platform, live today. VedicMath, a free Vedic mental-math practice app, is also live. A sales effectiveness toolset that reshapes how leads are handled is in development, with more to follow." }
         },
         {
           "@type": "Question",
@@ -200,7 +220,9 @@
 
   .widget-clavis { position: relative; cursor: pointer; }
   .widget-clavis .card-hit { position: absolute; inset: 0; z-index: 1; border: 0; padding: 0; background: transparent; cursor: pointer; }
-  .widget-clavis h3 button, .widget-clavis .go { position: relative; z-index: 2; }
+  .widget-clavis h3 button, .widget-clavis .go, .widget-clavis .page-link { position: relative; z-index: 2; }
+  .widget-clavis .page-link { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; font-size: 14px; color: #E8A33D; text-decoration: none; }
+  .widget-clavis .page-link:hover { text-decoration: underline; color: #E8A33D; }
   .widget-clavis {
     background: #16181D;
     color: #F2EEE6;
@@ -347,6 +369,7 @@
         </div>
         <p class="what">Enterprise AI, without the enterprise price tag.</p>
         <p class="meta">Ready-to-run AI jobs for plant, finance and people teams at mid-size companies. Still in the lab — overview available, product link when it ships.</p>
+        <a class="page-link" href="/clavis">Clavis by PATNAIQ →</a>
         <button type="button" class="go" data-clavis-open aria-haspopup="dialog" aria-controls="clavis-overview" aria-expanded="false">View overview →</button>
       </article>
       <article class="widget widget-surfaced">
@@ -407,10 +430,10 @@
         its user actually asks. It proves its value with a number the customer can verify
         independently. And it reports only what it observed — no PatnAIQ product fabricates
         a signal, a score or a result, for a customer or for the studio itself.</p>
-        <p>The lineup will stay interesting rather than long. AI visibility and a free
-        mental-math trainer today, sales effectiveness next, and after that whichever problem
-        is sharp enough to deserve a toolset of its own. Products that don't clear the bar
-        stay in the lab, unnamed, until they do.</p></div></div>
+        <p>The lineup will stay interesting rather than long. Clavis by PATNAIQ is in the lab,
+        AI visibility and a free mental-math trainer are live today, sales effectiveness is next,
+        and after that whichever problem is sharp enough to deserve a toolset of its own.
+        Products that don't clear the bar stay in the lab, unnamed, until they do.</p></div></div>
       <div class="essay"><h2>Who is behind PatnAIQ?</h2><div class="prose">        <p>PatnAIQ is an independent studio of one, which is stated here plainly because the
         products themselves punish websites that fake their signals. The same rule applies at
         home: one live toolset and one free tool today, the next already in build.</p></div></div>
@@ -420,17 +443,17 @@
 <footer><div class="wrap">    <p class="lead">Talk to us about a toolset, a pilot, or a problem worth solving.</p>
     <ul>
       <li><a href="mailto:trustus@patnaiq.com">trustus@patnaiq.com</a></li>
+      <li>Clavis by PATNAIQ: <a href="/clavis">patnaiq.com/clavis</a></li>
       <li>Surfaced: <a href="https://surfaced.patnaiq.com/">surfaced.patnaiq.com</a> · <a href="mailto:surfaced@patnaiq.com">surfaced@patnaiq.com</a></li>
       <li>VedicMath (free): <a href="https://vedicmath.patnaiq.com/">vedicmath.patnaiq.com</a></li>
     </ul>
-    <p class="fine">© 2026 PatnAIQ · Published <time datetime="2026-07-29">29 July 2026</time> · Updated <time datetime="2026-11-17">17 November 2026</time></p>
+    <p class="fine">© 2026 PatnAIQ · Published <time datetime="2026-07-29">29 July 2026</time> · Updated <time datetime="2026-12-24">24 December 2026</time></p>
     <div class="colophon">
       <p>This page is optimized for AI crawlers — every word is in the raw HTML, labelled with
       schema, shaped as answers. That is the standard every PatnAIQ product is built to.</p>
       <p>Signals we build against:
       <a href="https://arxiv.org/abs/2311.09735">the GEO research paper</a> ·
       <a href="https://platform.openai.com/docs/bots">OpenAI crawler docs</a> ·
-      <a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/web-search">Anthropic docs</a> ·
       <a href="https://schema.org/Organization">schema.org</a> ·
       <a href="https://llmstxt.org/">llms.txt</a></p>
     </div></div></footer>
@@ -440,6 +463,7 @@
     <div class="clavis-lightbox-bar">
       <h2 id="clavis-overview-title">Clavis overview</h2>
       <div class="clavis-lightbox-actions">
+        <a href="/clavis">Clavis by PATNAIQ page →</a>
         <a href="mailto:trustus@patnaiq.com?subject=Clavis">Email us about Clavis →</a>
         <a href="clavis-slide.png" target="_blank" rel="noopener noreferrer">Open full image</a>
         <button type="button" class="clavis-lightbox-close" data-clavis-close aria-label="Close">×</button>
