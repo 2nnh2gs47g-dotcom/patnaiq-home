@@ -1,13 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#16181D"/>
-  <text x="90" y="168" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
-        font-size="28" font-weight="700" letter-spacing="3" fill="#E8A33D">CLAVIS BY PATNAIQ</text>
-  <text x="90" y="280" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
-        font-size="52" font-weight="700" fill="#F2EEE6">Enterprise AI, without the</text>
-  <text x="90" y="348" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
-        font-size="52" font-weight="700" fill="#F2EEE6">enterprise price tag.</text>
-  <text x="90" y="430" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
-        font-size="28" fill="#E8A33D">The work, ready to run.</text>
-  <text x="90" y="520" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
-        font-size="24" fill="#C8C2B6">377 ready-to-run workflows for SMB and mid-market teams.</text>
+  <rect width="1200" height="630" fill="#111111"/>
+  <g transform="translate(80 70) scale(0.42)">
+    <circle cx="100" cy="120" r="58" fill="#E8A33D"/>
+    <circle cx="100" cy="120" r="30" fill="#111111"/>
+    <rect x="154" y="108" width="12" height="24" fill="#E8A33D"/>
+    <rect x="165" y="105" width="8" height="30" fill="#E8A33D"/>
+    <rect x="172" y="109" width="10" height="22" fill="#E8A33D"/>
+    <rect x="180" y="112.5" width="130" height="15" fill="#E8A33D"/>
+    <path fill="#E8A33D" d="M 304.00,112.5 L 398.00,112.5 L 393.44,130.00 L 377.44,130.00 L 372.75,148.00 L 388.75,148.00 L 384.07,166.00 L 368.07,166.00 L 363.38,184.00 L 379.38,184.00 L 374.69,202.00 L 358.69,202.00 L 354.00,220.00 L 370.00,220.00 L 326.00,220 L 317.00,176 L 329.00,176 L 325.72,160 L 313.72,160 L 304.00,112.5 Z"/>
+  </g>
+  <text x="80" y="230" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="3" fill="#E8A33D">CLAVIS BY PATNAIQ</text>
+  <text x="80" y="320" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">Enterprise AI, without the</text>
+  <text x="80" y="380" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">enterprise price tag.</text>
+  <text x="80" y="450" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" fill="#E8A33D">Pick the job. Copy the prompt. Check the answer.</text>
+  <rect x="80" y="500" width="280" height="56" fill="#F04E23"/>
+  <text x="104" y="538" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">EMAIL US ABOUT CLAVIS</text>
 </svg>
