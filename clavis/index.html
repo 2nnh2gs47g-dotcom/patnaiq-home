@@ -25,7 +25,7 @@
 <link rel="icon" href="/clavis-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;family=Big+Shoulders+Display:wght@700;800&amp;display=swap">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,109 +75,228 @@
 </script>
 <style>
   :root {
-    --page: #12141A;
-    --surface: #16181D;
-    --ink: #F2EEE6;
-    --muted: #C8C2B6;
-    --line: #2C313A;
-    --accent: #E8A33D;
+    --gallery: #F4F1EA;
+    --ink: #111111;
+    --blue: #1F3FD1;
+    --yellow: #FFD400;
+    --vermilion: #F04E23;
+    --amber: #E8A33D;
+    --white: #FFFFFF;
+    --rule: 3px solid var(--ink);
   }
   * { box-sizing: border-box; margin: 0; }
+  *:not(svg):not(svg *) { border-radius: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
-    font: 17px/1.7 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.006em;
-    background: var(--page); color: var(--ink);
+    font: 400 18px/1.5 Barlow, "Helvetica Neue", Arial, sans-serif;
+    background: var(--gallery); color: var(--ink);
     -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    overflow-x: hidden;
   }
-  a { color: var(--ink); font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  ::selection { background: #3A3228; color: var(--accent); }
-  .wrap { max-width: 920px; margin: 0 auto; padding-left: max(clamp(22px, 4vw, 40px), env(safe-area-inset-left)); padding-right: max(clamp(22px, 4vw, 40px), env(safe-area-inset-right)); }
-  header { padding: 22px 0 8px; }
-  .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
-  .nav a { text-decoration: none; color: var(--muted); font-size: 14px; }
-  .nav a:hover { color: var(--accent); }
-  .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); }
-  .brand img { width: 40px; height: 40px; border-radius: 8px; }
-  .brand span { font-family: "Instrument Serif", Georgia, serif; font-size: 28px; letter-spacing: 0.02em; }
-  .status { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
-  .hero { padding: clamp(28px, 4vw, 48px) 0 28px; }
-  .hero h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1.15; letter-spacing: 0.005em; max-width: 16ch; text-wrap: balance; }
-  .hero .support { margin-top: 16px; font-size: 20px; color: var(--accent); }
-  .hero .plain { margin-top: 14px; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 62ch; }
-  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 8px 0 8px; }
-  .stat { background: var(--surface); padding: 20px 18px; }
-  .stat strong { display: block; font-family: "Instrument Serif", Georgia, serif; font-size: 32px; font-weight: 400; color: var(--ink); }
-  .stat span { color: var(--muted); font-size: 14px; }
-  .sec { padding: clamp(28px, 3.2vw, 40px) 0; border-top: 1px solid var(--line); }
-  .sec h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.4vw, 32px); line-height: 1.2; color: var(--accent); margin-bottom: 16px; }
-  .prose p { max-width: 68ch; color: var(--muted); }
-  .prose p + p { margin-top: 16px; }
-  .prose ul { margin: 0; padding-left: 20px; max-width: 66ch; color: var(--muted); }
-  .prose li { margin-bottom: 10px; }
-  .cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--accent); text-decoration: none; font-size: 16px; }
-  .cta:hover { text-decoration: underline; }
-  footer { border-top: 1px solid var(--line); padding: 32px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 14px; }
-  footer a { color: var(--muted); }
-  footer a:hover { color: var(--accent); }
+  img, svg { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { color: var(--blue); }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+  ::selection { background: var(--yellow); color: var(--ink); }
+  .wrap {
+    max-width: 980px; margin: 0 auto;
+    padding-left: max(clamp(18px, 4vw, 40px), env(safe-area-inset-left));
+    padding-right: max(clamp(18px, 4vw, 40px), env(safe-area-inset-right));
+  }
+  .kicker, .status, .btn, .brand-name {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+  }
+
+  .wordmark {
+    display: inline-grid;
+    grid-template-columns: repeat(7, auto);
+    justify-items: start;
+    align-items: end;
+    text-decoration: none; color: inherit;
+    font-family: "Big Shoulders Display", Impact, sans-serif;
+    font-weight: 800; text-transform: uppercase;
+    font-size: clamp(28px, 4vw, 36px); letter-spacing: 0.005em; line-height: 0.84;
+    justify-self: start; width: max-content; max-width: 100%;
+  }
+  .wordmark:hover { color: inherit; }
+  .wm-a, .wm-q { color: var(--yellow); }
+  .wm-i { color: var(--vermilion); }
+  .rule-ai, .rule-iq { display: block; height: 3px; width: 100%; }
+  .rule-ai { grid-column: 5 / 7; background: var(--yellow); margin-top: 6px; }
+  .rule-iq { grid-column: 6 / 8; background: var(--vermilion); margin-top: 3px; }
+
+  header.hero-field { background: var(--ink); color: var(--white); border-bottom: var(--rule); }
+  .nav {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px 24px; padding: 20px 0 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; color: var(--white); text-decoration: none; min-width: 0; }
+  .brand:hover { color: var(--white); }
+  .clavis-key { width: 92px; height: auto; flex: none; }
+  .brand-lockup { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .brand-name { font-size: 15px; letter-spacing: 0.14em; color: var(--amber); }
+  .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .nav-links a {
+    color: var(--white); text-decoration: none;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em; font-size: 14px;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+  .status { font-size: 12px; letter-spacing: 0.16em; color: var(--amber); }
+
+  .hero { padding: clamp(24px, 4vw, 40px) 0 clamp(32px, 4.4vw, 52px); }
+  .hero h1 {
+    margin-top: 14px;
+    font-family: "Big Shoulders Display", Impact, sans-serif;
+    font-weight: 800; text-transform: uppercase;
+    font-size: clamp(42px, 6.6vw, 78px);
+    line-height: 0.88; letter-spacing: 0.005em;
+    max-width: 12ch; text-wrap: balance; color: var(--white);
+  }
+  .hero .support {
+    margin-top: 16px;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    font-size: clamp(20px, 2.4vw, 26px); color: var(--amber);
+  }
+  .hero .plain { margin-top: 16px; font-size: 19px; line-height: 1.5; font-weight: 500; color: var(--white); max-width: 62ch; }
+  .hero-actions { margin-top: 26px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 12px 18px;
+    border: 3px solid var(--ink); text-decoration: none;
+    font-size: 15px; letter-spacing: 0.14em;
+  }
+  .btn-vermilion { background: var(--vermilion); color: var(--white); }
+  .btn-vermilion:hover { color: var(--white); background: var(--blue); }
+  .hero .btn-vermilion { border-color: var(--white); }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: var(--rule); background: var(--gallery);
+  }
+  .stat { padding: 22px 18px; border-right: var(--rule); min-width: 0; }
+  .stat:last-child { border-right: 0; }
+  .stat strong {
+    display: block;
+    font-family: "Big Shoulders Display", Impact, sans-serif;
+    font-weight: 800; text-transform: uppercase;
+    font-size: 42px; line-height: 0.9; color: var(--ink);
+  }
+  .stat span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; }
+
+  .sec { padding: clamp(28px, 3.4vw, 44px) 0; border-top: var(--rule); }
+  .sec h2 {
+    font-family: "Big Shoulders Display", Impact, sans-serif;
+    font-weight: 800; text-transform: uppercase;
+    font-size: clamp(30px, 3.6vw, 44px); line-height: 0.9;
+    letter-spacing: 0.005em; color: var(--ink); margin-bottom: 16px;
+  }
+  .prose p { max-width: 68ch; font-size: 18px; line-height: 1.5; }
+  .prose p + p { margin-top: 14px; }
+  .prose ul { margin: 0; padding-left: 20px; max-width: 66ch; }
+  .prose li { margin-bottom: 10px; line-height: 1.45; }
+  .decide {
+    background: var(--yellow); border-top: var(--rule); border-bottom: var(--rule);
+    padding: clamp(28px, 4vw, 44px) 0;
+  }
+  .decide p {
+    font-family: "Big Shoulders Display", Impact, sans-serif;
+    font-weight: 800; text-transform: uppercase;
+    font-size: clamp(32px, 5vw, 56px); line-height: 0.9; letter-spacing: 0.005em;
+  }
+
+  footer {
+    background: var(--ink); color: var(--gallery);
+    border-top: var(--rule);
+    padding: 28px 0 calc(36px + env(safe-area-inset-bottom));
+  }
+  footer a { color: var(--gallery); }
+  footer a:hover { color: var(--yellow); }
   footer p + p { margin-top: 10px; }
+  footer .meta { margin-top: 16px; font-size: 14px; }
   @media (max-width: 700px) {
     .stats { grid-template-columns: 1fr; }
-    .hero h1 { font-size: 34px; }
-    .brand span { font-size: 24px; }
+    .stat { border-right: 0; border-bottom: var(--rule); }
+    .stat:last-child { border-bottom: 0; }
+    .hero h1 { font-size: clamp(40px, 12vw, 52px); }
+    .brand { align-items: flex-start; }
+    .clavis-key { width: 78px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<header>
+<header class="hero-field">
   <div class="wrap nav">
-    <a class="brand" href="/">
-      <img src="/clavis-icon.svg" width="40" height="40" alt="">
-      <span>Clavis by PATNAIQ</span>
+    <a class="brand" href="/clavis">
+      <svg class="clavis-key" viewBox="40 60 360 162" width="92" height="42" aria-hidden="true" focusable="false">
+        <circle cx="100" cy="120" r="58" fill="#E8A33D"/>
+        <circle cx="100" cy="120" r="30" fill="#111111"/>
+        <rect x="154" y="108" width="12" height="24" rx="2" fill="#E8A33D"/>
+        <rect x="165" y="105" width="8" height="30" rx="2" fill="#E8A33D"/>
+        <rect x="172" y="109" width="10" height="22" rx="2" fill="#E8A33D"/>
+        <rect x="180" y="112.5" width="130" height="15" rx="2" fill="#E8A33D"/>
+        <path fill="#E8A33D" d="M 304.00,112.5 L 398.00,112.5 L 393.44,130.00 L 377.44,130.00 L 372.75,148.00 L 388.75,148.00 L 384.07,166.00 L 368.07,166.00 L 363.38,184.00 L 379.38,184.00 L 374.69,202.00 L 358.69,202.00 L 354.00,220.00 L 370.00,220.00 L 326.00,220 L 317.00,176 L 329.00,176 L 325.72,160 L 313.72,160 L 304.00,112.5 Z"/>
+      </svg>
+      <span class="brand-lockup">
+        <span class="brand-name">Clavis by PATNAIQ</span>
+        <span class="wordmark" aria-label="PATNAIQ — AI and IQ overlap on the shared letter I">
+          <span>P</span><span>A</span><span>T</span><span>N</span><span class="wm-a">A</span><span class="wm-i">I</span><span class="wm-q">Q</span>
+          <span class="rule-ai" aria-hidden="true"></span>
+          <span class="rule-iq" aria-hidden="true"></span>
+        </span>
+      </span>
     </a>
-    <div>
-      <a href="/">PatnAIQ studio</a>
-      ·
+    <div class="nav-links">
+      <a href="/">PATNAIQ studio</a>
       <span class="status">In the lab</span>
+    </div>
+  </div>
+  <div class="wrap hero">
+    <p class="status">In the lab</p>
+    <h1>Enterprise AI, without the enterprise price tag.</h1>
+    <p class="support">Pick the job. Copy the prompt. Check the answer.</p>
+    <p class="plain">A library of 377 AI jobs written for plant, finance and operations teams at mid-size manufacturers, restaurant groups and distributors. Each one comes with a prompt you can use today, and a person approves every result.</p>
+    <div class="hero-actions">
+      <a class="btn btn-vermilion" href="mailto:trustus@patnaiq.com?subject=Clavis">Email us about Clavis</a>
     </div>
   </div>
 </header>
 <main>
-  <section class="wrap hero">
-    <p class="status">Clavis by PATNAIQ</p>
-    <h1>Enterprise AI, without the enterprise price tag.</h1>
-    <p class="support">The work, ready to run.</p>
-    <p class="plain">Clavis by PATNAIQ is a ready-to-run AI workflow toolkit for SMB and mid-market teams. It ships 377 practical jobs written for real roles, so plant, finance, operations, and customer-facing teams can start from finished work instead of a blank prompt.</p>
-  </section>
-  <section class="wrap">
-    <div class="stats" aria-label="Clavis by PATNAIQ at a glance">
-      <div class="stat"><strong>377</strong><span>ready-to-run workflows</span></div>
+  <section>
+    <div class="wrap stats" aria-label="Clavis at a glance">
+      <div class="stat"><strong>377</strong><span>AI jobs in the library</span></div>
       <div class="stat"><strong>3</strong><span>core industries in focus</span></div>
-      <div class="stat"><strong>Human</strong><span>in-the-loop review on every job</span></div>
+      <div class="stat"><strong>Human</strong><span>approval on every result</span></div>
     </div>
   </section>
   <section class="sec">
     <div class="wrap">
-      <h2>Who Clavis by PATNAIQ is for</h2>
+      <h2>Who Clavis is for</h2>
       <div class="prose">
-        <p>The catalog is built for SMB and mid-market operators in manufacturing, multi-unit restaurants, and distribution. Finance, operations, and customer-facing teams use the same library for the jobs they already run every week.</p>
+        <p>The catalog is built for operators at mid-size manufacturers, restaurant groups, and distributors. Finance, operations, and customer-facing teams use the same library for the jobs they already run every week.</p>
         <ul>
           <li>Manufacturing teams: shortage follow-up, job-cost questions, and plant operations checks.</li>
-          <li>Multi-unit restaurant teams: store-level operations, labor, and guest-facing follow-up.</li>
+          <li>Restaurant groups: store-level operations, labor, and guest-facing follow-up.</li>
           <li>Distribution teams: inventory, fulfillment, and customer order questions.</li>
-          <li>Shared functions: finance, operations, and customer-facing workflows, each with a person reviewing the result.</li>
+          <li>Shared functions: finance, operations, and customer-facing jobs, each with a person reviewing the result.</li>
         </ul>
       </div>
     </div>
   </section>
+  <section class="decide">
+    <div class="wrap">
+      <p>Clavis drafts. Your team decides.</p>
+    </div>
+  </section>
   <section class="sec">
     <div class="wrap">
-      <h2>Human-in-the-loop review</h2>
+      <h2>A person approves every result</h2>
       <div class="prose">
-        <p>Every Clavis by PATNAIQ workflow is designed so a person reviews the output before it is used. The default posture is read-only: the toolkit is built to inspect company information and draft the next step, while a human stays responsible for any change.</p>
-        <p>That review step is part of the product, not an afterthought. Teams keep the judgment, and the workflow keeps the busywork.</p>
+        <p>Every job is designed so a person reviews the output before it is used. The default posture is read-only: Clavis inspects company information and drafts the next step, while a human stays responsible for any change.</p>
+        <p>Teams keep the judgment. The job keeps the busywork.</p>
       </div>
     </div>
   </section>
@@ -185,8 +304,8 @@
     <div class="wrap">
       <h2>Systems and design-partner pilots</h2>
       <div class="prose">
-        <p>Jobs are written around the systems mid-size companies already run. Any connection from Clavis by PATNAIQ to those systems is a read-only design-partner pilot. It is not a live product integration.</p>
-        <p>Clavis by PATNAIQ is still in the lab. The public page is the place to read what it does, then write if a design-partner conversation is useful.</p>
+        <p>Jobs are written around the systems mid-size companies already run. Any connection from Clavis to those systems is a read-only design-partner pilot. It is not a live product integration.</p>
+        <p>Clavis is still in the lab. Read what it does here, then write if a design-partner conversation is useful.</p>
       </div>
     </div>
   </section>
@@ -194,16 +313,21 @@
     <div class="wrap">
       <h2>Talk with PATNAIQ about Clavis</h2>
       <div class="prose">
-        <p>Ask about a workflow, a design-partner pilot, or a problem worth turning into ready-to-run work.</p>
-        <a class="cta" href="mailto:trustus@patnaiq.com?subject=Clavis">Email us about Clavis →</a>
+        <p>Ask about a job, a design-partner pilot, or a problem worth turning into a prompt your team can check.</p>
+        <p><a class="btn btn-vermilion" href="mailto:trustus@patnaiq.com?subject=Clavis">Email us about Clavis</a></p>
       </div>
     </div>
   </section>
 </main>
 <footer>
   <div class="wrap">
-    <p>Clavis by PATNAIQ · <a href="https://patnaiq.com/">patnaiq.com</a> · <a href="mailto:trustus@patnaiq.com">trustus@patnaiq.com</a></p>
-    <p>© 2026 PATNAIQ · Updated <time datetime="2026-12-24">24 December 2026</time></p>
+    <a class="wordmark" href="/" aria-label="PATNAIQ — AI and IQ overlap on the shared letter I">
+      <span>P</span><span>A</span><span>T</span><span>N</span><span class="wm-a">A</span><span class="wm-i">I</span><span class="wm-q">Q</span>
+      <span class="rule-ai" aria-hidden="true"></span>
+      <span class="rule-iq" aria-hidden="true"></span>
+    </a>
+    <p class="meta"><a href="https://patnaiq.com/">patnaiq.com</a> · <a href="mailto:trustus@patnaiq.com">trustus@patnaiq.com</a></p>
+    <p class="meta">© 2026 PATNAIQ · Updated <time datetime="2026-12-25">25 December 2026</time></p>
   </div>
 </footer>
 </body>
