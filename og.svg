@@ -3,8 +3,8 @@
   <text x="80" y="210" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="1" fill="#FFFFFF">PATN<tspan fill="#FFD400">A</tspan><tspan fill="#F04E23">I</tspan><tspan fill="#FFD400">Q</tspan></text>
   <rect x="318" y="228" width="118" height="8" fill="#FFD400"/>
   <rect x="378" y="242" width="118" height="8" fill="#F04E23"/>
-  <text x="80" y="360" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">Small software tools, each built</text>
-  <text x="80" y="414" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">to do one job well.</text>
+  <text x="80" y="360" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#FFFFFF">AI POWER. HUMAN IQ.</text>
+  <text x="80" y="420" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" fill="#FFFFFF">An independent studio pairing AI speed with human judgment.</text>
   <rect x="80" y="470" width="280" height="56" fill="#FFD400"/>
   <text x="104" y="508" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">INDEPENDENT STUDIO</text>
 </svg>
