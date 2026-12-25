@@ -246,8 +246,7 @@
     font-weight: 700; text-transform: uppercase;
     font-size: clamp(28px, 3vw, 36px); letter-spacing: 0.005em; line-height: 0.9;
   }
-  .widget h3 a, .widget h3 button { display: inline-block; padding: 12px 0; margin: -12px 0; color: inherit; text-decoration: none; }
-  .widget h3 button { background: none; border: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+  .widget h3 a { display: inline-block; padding: 12px 0; margin: -12px 0; color: inherit; text-decoration: none; }
   .widget .what { font-size: 17px; line-height: 1.45; font-weight: 500; }
   .widget .meta { margin-top: 8px; font-size: 15px; line-height: 1.45; }
   .widget p:last-of-type { margin-bottom: 12px; }
@@ -255,12 +254,13 @@
     margin-top: auto; align-self: flex-start;
   }
   .widget .page-link { margin-top: 8px; margin-bottom: 8px; }
-  button.go { font: inherit; }
   .status { font-size: 12px; letter-spacing: 0.16em; white-space: nowrap; }
 
   .widget-clavis { position: relative; cursor: pointer; background: var(--ink); color: var(--gallery); }
-  .widget-clavis .card-hit { position: absolute; inset: 0; z-index: 1; border: 0; padding: 0; background: transparent; cursor: pointer; }
-  .widget-clavis h3 button, .widget-clavis .go, .widget-clavis .page-link { position: relative; z-index: 2; }
+  .widget-clavis .card-hit { position: absolute; inset: 0; z-index: 1; text-decoration: none; }
+  .widget-clavis h3 a, .widget-clavis .go, .widget-clavis .page-link { position: relative; z-index: 2; }
+  .widget-clavis h3 a { color: var(--gallery); }
+  .widget-clavis h3 a:hover { color: var(--amber); }
   .widget-clavis .what { color: var(--amber); }
   .widget-clavis .meta { color: var(--gallery); }
   .widget-clavis .status { color: var(--amber); }
@@ -293,69 +293,6 @@
   .widget-surfaced { border-bottom-color: var(--ink); }
   .widget-vedic { border-right-color: var(--gallery); border-bottom: 0; }
   .widget-sales { border-bottom: 0; }
-
-  .clavis-lightbox[hidden] { display: none !important; }
-  .clavis-lightbox {
-    position: fixed; inset: 0; z-index: 80;
-    display: flex; align-items: center; justify-content: center;
-    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
-  }
-  .clavis-lightbox-backdrop {
-    position: absolute; inset: 0;
-    background: rgba(17, 17, 17, 0.88);
-    border: 0; padding: 0; cursor: pointer;
-  }
-  .clavis-lightbox-dialog {
-    position: relative; z-index: 1;
-    display: flex; flex-direction: column;
-    width: min(1280px, 100%);
-    max-height: 100%;
-    background: var(--gallery);
-    color: var(--ink);
-    border: 3px solid var(--ink);
-    overflow: hidden;
-  }
-  .clavis-lightbox-bar {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
-    padding: 8px 8px 8px 16px;
-    border-bottom: 3px solid var(--ink);
-    background: var(--ink);
-    color: var(--gallery);
-    flex: none;
-  }
-  .clavis-lightbox-bar h2 {
-    margin: 0; font-family: "Big Shoulders Display", Impact, sans-serif;
-    font-weight: 800; text-transform: uppercase;
-    font-size: 28px; letter-spacing: 0.005em; line-height: 0.9; color: var(--gallery);
-  }
-  .clavis-lightbox-actions { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
-  .clavis-lightbox-actions a {
-    display: inline-flex; align-items: center; min-height: 44px;
-    font-family: "Barlow Condensed", sans-serif; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.1em;
-    font-size: 14px; color: var(--amber); text-decoration: none;
-  }
-  .clavis-lightbox-actions a:hover { color: var(--yellow); }
-  .clavis-lightbox-close {
-    width: 44px; height: 44px; border: 0;
-    background: transparent; color: var(--gallery); font-size: 28px; line-height: 1;
-    cursor: pointer;
-  }
-  .clavis-lightbox-close:hover { background: var(--vermilion); color: var(--white); }
-  .clavis-lightbox-stage {
-    display: flex; align-items: center; justify-content: center;
-    min-height: 0; flex: 1 1 auto;
-    background: var(--ink);
-    padding: 8px;
-  }
-  .clavis-lightbox-stage img {
-    display: block;
-    width: auto; height: auto;
-    max-width: 100%;
-    max-height: calc(100dvh - 96px);
-    object-fit: contain;
-  }
-  body.clavis-lightbox-open { overflow: hidden; }
 
   .essay { display: grid; grid-template-columns: 280px 1fr; gap: 20px 40px; padding: 28px 0; border-top: var(--rule); }
   .essay:first-child { border-top: none; padding-top: 0; }
@@ -395,9 +332,6 @@
     .widget { padding: 22px 18px 16px; }
     .essay { padding: 22px 0; }
     footer ul { gap: 12px 20px; }
-    .clavis-lightbox-bar { padding: 8px 6px 8px 12px; }
-    .clavis-lightbox-bar h2 { font-size: 24px; }
-    .clavis-lightbox-stage img { max-height: calc(100dvh - 156px); }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -428,7 +362,7 @@
     <!-- ===== BEGIN FOUR-WIDGET PRODUCTS (equal cards; delete this block + widget CSS to remove) ===== -->
     <div class="widgets">
       <article class="widget widget-clavis">
-        <button type="button" class="card-hit" data-clavis-open tabindex="-1" aria-hidden="true"></button>
+        <a class="card-hit" href="/clavis" tabindex="-1" aria-hidden="true"></a>
         <div class="widget-head">
           <div class="widget-name">
             <svg class="clavis-key" viewBox="40 60 360 162" width="92" height="42" aria-hidden="true" focusable="false">
@@ -440,14 +374,14 @@
               <rect x="180" y="112.5" width="130" height="15" rx="2" fill="#E8A33D"/>
               <path fill="#E8A33D" d="M 304.00,112.5 L 398.00,112.5 L 393.44,130.00 L 377.44,130.00 L 372.75,148.00 L 388.75,148.00 L 384.07,166.00 L 368.07,166.00 L 363.38,184.00 L 379.38,184.00 L 374.69,202.00 L 358.69,202.00 L 354.00,220.00 L 370.00,220.00 L 326.00,220 L 317.00,176 L 329.00,176 L 325.72,160 L 313.72,160 L 304.00,112.5 Z"/>
             </svg>
-            <h3><button type="button" data-clavis-open aria-haspopup="dialog" aria-controls="clavis-overview" aria-expanded="false">Clavis</button></h3>
+            <h3><a href="/clavis">Clavis</a></h3>
           </div>
           <span class="status lab">In the lab</span>
         </div>
         <p class="what">Enterprise AI, without the enterprise price tag.</p>
         <p class="meta">AI jobs for plant, finance and people teams at mid-size companies. In the lab. Read the overview now.</p>
         <a class="page-link" href="/clavis">Open the Clavis page →</a>
-        <button type="button" class="btn btn-vermilion go" data-clavis-open aria-haspopup="dialog" aria-controls="clavis-overview" aria-expanded="false">View overview</button>
+        <a class="btn btn-vermilion go" href="/clavis">View overview</a>
       </article>
       <article class="widget widget-surfaced">
         <div class="widget-head">
@@ -525,88 +459,5 @@
     </ul>
     <p class="fine">© 2026 PatnAIQ · Published <time datetime="2026-07-29">29 July 2026</time> · Updated <time datetime="2026-12-25">25 December 2026</time></p>
 </div></footer>
-<div class="clavis-lightbox" id="clavis-overview" hidden>
-  <button type="button" class="clavis-lightbox-backdrop" data-clavis-close tabindex="-1" aria-label="Close Clavis overview"></button>
-  <div class="clavis-lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="clavis-overview-title">
-    <div class="clavis-lightbox-bar">
-      <h2 id="clavis-overview-title">Clavis overview</h2>
-      <div class="clavis-lightbox-actions">
-        <a href="/clavis">Clavis page →</a>
-        <a href="mailto:trustus@patnaiq.com?subject=Clavis">Email us about Clavis →</a>
-        <a href="clavis-slide.png" target="_blank" rel="noopener noreferrer">Open full image</a>
-        <button type="button" class="clavis-lightbox-close" data-clavis-close aria-label="Close">×</button>
-      </div>
-    </div>
-    <div class="clavis-lightbox-stage">
-      <img src="clavis-slide.png" width="1920" height="1080" alt="Clavis overview: Enterprise AI, without the enterprise price tag. AI jobs for plant, finance, and people teams, with 377 use cases, 18 industries, and 40 roles.">
-    </div>
-  </div>
-</div>
-<script>
-(function () {
-  var modal = document.getElementById("clavis-overview");
-  if (!modal) return;
-  var dialog = modal.querySelector('[role="dialog"]');
-  var closeBtn = modal.querySelector(".clavis-lightbox-close");
-  var openers = document.querySelectorAll("[data-clavis-open]");
-  var lastFocus = null;
-  var lockedScroll = 0;
-
-  function focusables() {
-    return Array.prototype.slice.call(dialog.querySelectorAll('a[href], button:not([disabled])'));
-  }
-
-  function setExpanded(value) {
-    for (var i = 0; i < openers.length; i++) {
-      if (openers[i].hasAttribute("aria-expanded")) openers[i].setAttribute("aria-expanded", value);
-    }
-  }
-
-  function openModal(event) {
-    if (event) event.preventDefault();
-    lastFocus = document.activeElement;
-    lockedScroll = window.scrollY || window.pageYOffset || 0;
-    modal.hidden = false;
-    document.body.classList.add("clavis-lightbox-open");
-    setExpanded("true");
-    closeBtn.focus();
-  }
-
-  function closeModal() {
-    if (modal.hidden) return;
-    modal.hidden = true;
-    document.body.classList.remove("clavis-lightbox-open");
-    setExpanded("false");
-    window.scrollTo(0, lockedScroll);
-    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
-  }
-
-  for (var i = 0; i < openers.length; i++) {
-    openers[i].addEventListener("click", openModal);
-  }
-  closeBtn.addEventListener("click", closeModal);
-  modal.querySelector("[data-clavis-close].clavis-lightbox-backdrop").addEventListener("click", closeModal);
-  document.addEventListener("keydown", function (event) {
-    if (modal.hidden) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeModal();
-      return;
-    }
-    if (event.key !== "Tab") return;
-    var items = focusables();
-    if (!items.length) return;
-    var first = items[0];
-    var last = items[items.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
-})();
-</script>
 </body>
 </html>
