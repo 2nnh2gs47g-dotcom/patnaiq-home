@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clavis by PATNAIQ — Enterprise AI, without the enterprise price tag.</title>
-<meta name="description" content="Clavis by PATNAIQ is a ready-to-run AI workflow toolkit for SMB and mid-market teams. 377 workflows across manufacturing, multi-unit restaurants, and distribution, with human-in-the-loop review.">
+<meta name="description" content="Clavis by PATNAIQ is a ready-to-use workspace for mid-market finance and RevOps teams. 377 jobs, 137 runnable against QuickBooks Online and Salesforce in a design-partner pilot, with cited findings and second-person approval.">
 <meta name="author" content="PATNAIQ">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://patnaiq.com/clavis">
@@ -13,13 +13,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PATNAIQ">
 <meta property="og:title" content="Clavis by PATNAIQ — Enterprise AI, without the enterprise price tag.">
-<meta property="og:description" content="377 ready-to-run AI workflows for SMB and mid-market teams in manufacturing, multi-unit restaurants, and distribution, with human-in-the-loop review.">
+<meta property="og:description" content="Ready-to-use finance and RevOps workspace: 377 jobs, cited findings from QuickBooks Online and Salesforce, and second-person approval on every write.">
 <meta property="og:image" content="https://patnaiq.com/clavis-og.svg">
 <meta property="og:image:alt" content="Clavis by PATNAIQ — Enterprise AI, without the enterprise price tag.">
 <meta property="og:url" content="https://patnaiq.com/clavis">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Clavis by PATNAIQ — Enterprise AI, without the enterprise price tag.">
-<meta name="twitter:description" content="377 ready-to-run AI workflows for SMB and mid-market teams in manufacturing, multi-unit restaurants, and distribution, with human-in-the-loop review.">
+<meta name="twitter:description" content="Ready-to-use finance and RevOps workspace: 377 jobs, cited findings from QuickBooks Online and Salesforce, and second-person approval on every write.">
 <meta name="twitter:image" content="https://patnaiq.com/clavis-og.svg">
 <meta name="twitter:image:alt" content="Clavis by PATNAIQ — Enterprise AI, without the enterprise price tag.">
 <link rel="icon" href="/clavis-icon.svg" type="image/svg+xml">
@@ -52,7 +52,7 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
       "url": "https://patnaiq.com/clavis",
-      "description": "Clavis by PATNAIQ is a ready-to-run AI workflow toolkit for SMB and mid-market teams, with 377 workflows across manufacturing, multi-unit restaurants, and distribution, plus finance, operations, and customer-facing work with human-in-the-loop review.",
+      "description": "Clavis by PATNAIQ is a ready-to-use workspace for mid-market finance and RevOps teams. The library holds 377 jobs. 137 run against QuickBooks Online and Salesforce records in a design-partner pilot. Every finding cites its source records. Clavis drafts writes, and a second person approves them.",
       "publisher": {
         "@type": "Organization",
         "name": "PATNAIQ",
@@ -65,7 +65,7 @@
       "@id": "https://patnaiq.com/clavis#webpage",
       "url": "https://patnaiq.com/clavis",
       "name": "Clavis by PATNAIQ — Enterprise AI, without the enterprise price tag.",
-      "description": "Clavis by PATNAIQ is a ready-to-run AI workflow toolkit for SMB and mid-market teams.",
+      "description": "Clavis by PATNAIQ is a ready-to-use finance and RevOps workspace with cited findings and second-person approval.",
       "isPartOf": { "@id": "https://patnaiq.com/#website" },
       "about": { "@id": "https://patnaiq.com/clavis#software" },
       "publisher": { "@id": "https://patnaiq.com/#org" }
@@ -99,11 +99,11 @@
   :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
   ::selection { background: var(--yellow); color: var(--ink); }
   .wrap {
-    max-width: 980px; margin: 0 auto;
+    max-width: 1120px; margin: 0 auto;
     padding-left: max(clamp(18px, 4vw, 40px), env(safe-area-inset-left));
     padding-right: max(clamp(18px, 4vw, 40px), env(safe-area-inset-right));
   }
-  .kicker, .status, .btn {
+  .kicker, .status, .btn, .step-btn, .badge, .metric-label {
     font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
     font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
   }
@@ -164,17 +164,23 @@
     text-transform: uppercase; letter-spacing: 0.1em;
     font-size: clamp(20px, 2.4vw, 26px); color: var(--amber);
   }
-  .hero .plain { margin-top: 16px; font-size: 19px; line-height: 1.5; font-weight: 500; color: var(--white); max-width: 62ch; }
-  .hero-actions { margin-top: 26px; }
+  .hero .plain { margin-top: 16px; font-size: 19px; line-height: 1.5; font-weight: 500; color: var(--white); max-width: 64ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: 48px; padding: 12px 18px;
     border: 3px solid var(--ink); text-decoration: none;
-    font-size: 15px; letter-spacing: 0.14em;
+    font-size: 15px; letter-spacing: 0.14em; cursor: pointer;
+    background: transparent; color: inherit;
   }
   .btn-vermilion { background: var(--vermilion); color: var(--white); }
   .btn-vermilion:hover { color: var(--white); background: var(--blue); }
   .hero .btn-vermilion { border-color: var(--white); }
+  .btn-ghost { background: transparent; color: var(--white); border-color: var(--white); }
+  .btn-ghost:hover { color: var(--ink); background: var(--yellow); border-color: var(--ink); }
+  .btn-ink { background: var(--ink); color: var(--yellow); }
+  .btn-ink:hover { color: var(--yellow); background: var(--blue); }
+  .btn:disabled { background: var(--gallery); color: var(--ink); border-color: var(--ink); cursor: not-allowed; }
 
   .stats {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -191,7 +197,7 @@
   .stat span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; }
 
   .sec { padding: clamp(28px, 3.4vw, 44px) 0; border-top: var(--rule); }
-  .sec h2 {
+  .sec h2, .demo-head h2 {
     font-family: "Big Shoulders Display", Impact, sans-serif;
     font-weight: 800; text-transform: uppercase;
     font-size: clamp(30px, 3.6vw, 44px); line-height: 0.9;
@@ -201,6 +207,7 @@
   .prose p + p { margin-top: 14px; }
   .prose ul { margin: 0; padding-left: 20px; max-width: 66ch; }
   .prose li { margin-bottom: 10px; line-height: 1.45; }
+  .note { margin-top: 12px; font-size: 15px; max-width: 68ch; }
   .decide {
     background: var(--yellow); border-top: var(--rule); border-bottom: var(--rule);
     padding: clamp(28px, 4vw, 44px) 0;
@@ -211,6 +218,85 @@
     font-size: clamp(32px, 5vw, 56px); line-height: 0.9; letter-spacing: 0.005em;
   }
 
+  .demo { background: var(--gallery); }
+  .demo-toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 16px;
+  }
+  .step-btn {
+    min-height: 44px; padding: 10px 12px; border: 3px solid var(--ink);
+    background: var(--white); color: var(--ink); cursor: pointer; font-size: 13px;
+  }
+  .step-btn[aria-selected="true"] { background: var(--ink); color: var(--yellow); }
+  .demo-panel { display: none; }
+  .demo-panel.is-active, html:not(.js) .demo-panel { display: block; }
+  html:not(.js) .demo-toolbar, html:not(.js) .demo-nav { display: none; }
+  .demo-copy { margin-bottom: 16px; max-width: 68ch; }
+  .demo-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .shot {
+    border: var(--rule); background: var(--white); margin-top: 16px;
+  }
+  .shot img { width: 100%; height: auto; }
+  .shot figcaption {
+    padding: 10px 12px; border-top: var(--rule); font-size: 14px; line-height: 1.4;
+  }
+
+  .job-grid, .flag-grid, .role-grid, .metric-grid {
+    display: grid; gap: 12px;
+  }
+  .job-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .flag-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 18px; }
+  .role-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-top: 16px; }
+  .metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 16px 0; }
+  .job, .flag, .role, .finding, .draft, .metric, .audit-row {
+    border: var(--rule); background: var(--white); padding: 14px;
+  }
+  .job { cursor: pointer; text-align: left; width: 100%; color: inherit; font: inherit; }
+  .job[aria-pressed="true"] { background: var(--yellow); }
+  .job h3, .flag h3, .finding h3, .draft h3, .role strong {
+    font-family: "Big Shoulders Display", Impact, sans-serif;
+    font-weight: 800; text-transform: uppercase; letter-spacing: 0.005em;
+    font-size: 24px; line-height: 0.95; margin: 8px 0;
+  }
+  .job p, .flag p, .finding p, .draft p, .role span { font-size: 15px; line-height: 1.4; }
+  .badge {
+    display: inline-block; padding: 3px 7px; border: 2px solid var(--ink);
+    background: var(--vermilion); color: var(--white); font-size: 12px;
+  }
+  .badge.amber { background: var(--amber); color: var(--ink); }
+  .badge.ink { background: var(--ink); color: var(--yellow); }
+  .metric { min-width: 0; }
+  .metric.ink { background: var(--ink); color: var(--white); }
+  .metric.vermilion { background: var(--vermilion); color: var(--white); }
+  .metric.yellow { background: var(--yellow); }
+  .metric.amber { background: var(--amber); }
+  .metric-label { font-size: 12px; }
+  .metric-value {
+    font-family: "Big Shoulders Display", Impact, sans-serif;
+    font-weight: 800; font-size: clamp(28px, 4vw, 40px); line-height: 0.9; margin-top: 8px;
+  }
+  .sources { margin-top: 8px; font-size: 13px; }
+  .finding + .finding, .draft + .draft, .audit-row + .audit-row { margin-top: 10px; }
+  .workspace {
+    border: var(--rule); background: var(--gallery); margin-top: 8px;
+  }
+  .workspace-bar {
+    background: var(--ink); color: var(--white); padding: 12px 14px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em; font-size: 14px;
+  }
+  .workspace-role {
+    background: var(--yellow); border-bottom: var(--rule); padding: 10px 14px; font-size: 14px;
+  }
+  .workspace-body { padding: 14px; }
+  .audit-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .audit-table th, .audit-table td {
+    border: 2px solid var(--ink); padding: 8px; text-align: left; vertical-align: top;
+  }
+  .audit-table th { background: var(--ink); color: var(--white); font-family: "Barlow Condensed", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+  .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; align-items: start; }
+  .lib-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+
   footer {
     background: var(--ink); color: var(--gallery);
     border-top: var(--rule);
@@ -220,17 +306,22 @@
   footer a:hover { color: var(--yellow); }
   footer p + p { margin-top: 10px; }
   footer .meta { margin-top: 16px; font-size: 14px; }
+  @media (max-width: 860px) {
+    .metric-grid, .split, .lib-pair { grid-template-columns: 1fr 1fr; }
+  }
   @media (max-width: 700px) {
-    .stats { grid-template-columns: 1fr; }
+    .stats, .metric-grid, .split, .lib-pair { grid-template-columns: 1fr; }
     .stat { border-right: 0; border-bottom: var(--rule); }
     .stat:last-child { border-bottom: 0; }
     .hero h1 { font-size: clamp(40px, 12vw, 52px); }
     .brand { align-items: center; }
     .clavis-key { width: 78px; }
     .brand-name { font-size: 32px; }
+    .audit-table { display: block; overflow-x: auto; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <header class="hero-field">
@@ -249,70 +340,315 @@
     </a>
     <div class="nav-links">
       <a href="/">PATNAIQ STUDIO</a>
+      <a href="#demo">See the demo</a>
       <span class="status">In the lab</span>
     </div>
   </div>
   <div class="wrap hero">
-    <p class="status">In the lab</p>
+    <p class="status">Clavis by PATNAIQ · In the lab</p>
     <h1>Enterprise AI, without the enterprise price tag.</h1>
-    <p class="support">Pick the job. Copy the prompt. Check the answer.</p>
-    <p class="plain">A library of 377 AI jobs written for plant, finance and operations teams at mid-size manufacturers, restaurant groups and distributors. Each one comes with a prompt you can use today, and a person approves every result.</p>
+    <p class="support">Pick the job. Run it live. Approve every write.</p>
+    <p class="plain">A ready-to-use workspace for mid-market finance and RevOps teams. 377 jobs sit in the library. 137 run against QuickBooks Online and Salesforce records in a design-partner pilot. Every finding cites its source records. Clavis drafts the write. A second person approves it.</p>
     <div class="hero-actions">
-      <a class="btn btn-vermilion" href="mailto:trustus@patnaiq.com?subject=Clavis">Email us about Clavis</a>
+      <a class="btn btn-vermilion" href="mailto:trustus@patnaiq.com?subject=Clavis">Book a design-partner pilot</a>
+      <a class="btn btn-ghost" href="#demo">Walk through the demo</a>
     </div>
   </div>
 </header>
 <main>
   <section>
     <div class="wrap stats" aria-label="Clavis at a glance">
-      <div class="stat"><strong>377</strong><span>AI jobs in the library</span></div>
-      <div class="stat"><strong>3</strong><span>core industries in focus</span></div>
-      <div class="stat"><strong>Human</strong><span>approval on every result</span></div>
+      <div class="stat"><strong>377</strong><span>jobs in the workflow library</span></div>
+      <div class="stat"><strong>137</strong><span>runnable on QuickBooks Online and Salesforce</span></div>
+      <div class="stat"><strong>2nd</strong><span>person approves every staged write</span></div>
     </div>
   </section>
-  <section class="sec">
+
+  <section class="sec demo" id="demo">
     <div class="wrap">
-      <h2>Who Clavis is for</h2>
+      <div class="demo-head">
+        <h2>See Clavis on a synthetic workspace</h2>
+      </div>
       <div class="prose">
-        <p>The catalog is built for operators at mid-size manufacturers, restaurant groups, and distributors. Finance, operations, and customer-facing teams use the same library for the jobs they already run every week.</p>
-        <ul>
-          <li>Manufacturing teams: shortage follow-up, job-cost questions, and plant operations checks.</li>
-          <li>Restaurant groups: store-level operations, labor, and guest-facing follow-up.</li>
-          <li>Distribution teams: inventory, fulfillment, and customer order questions.</li>
-          <li>Shared functions: finance, operations, and customer-facing jobs, each with a person reviewing the result.</li>
-        </ul>
+        <p>Northline Field Services is demo data, as of 24 December 2026. Walk the same path a finance operator uses: pick a job, run it, read the cited findings, review the staged draft, get a second-person approval, and confirm the audit entry.</p>
+      </div>
+      <div class="metric-grid" aria-label="Northline Field Services snapshot">
+        <div class="metric ink"><div class="metric-label">Open AR</div><div class="metric-value">$147,350</div></div>
+        <div class="metric vermilion"><div class="metric-label">Unpaid AP</div><div class="metric-value">$36,400</div></div>
+        <div class="metric yellow"><div class="metric-label">Pipeline</div><div class="metric-value">$1,920,000</div></div>
+        <div class="metric amber"><div class="metric-label">Pending approvals</div><div class="metric-value">2</div></div>
+      </div>
+
+      <div class="demo-toolbar" role="tablist" aria-label="Demo walkthrough steps">
+        <button class="step-btn" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">1 · Pick a workflow</button>
+        <button class="step-btn" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false">2 · Run</button>
+        <button class="step-btn" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false">3 · Cited findings</button>
+        <button class="step-btn" type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false">4 · Staged draft</button>
+        <button class="step-btn" type="button" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false">5 · Second-person approval</button>
+        <button class="step-btn" type="button" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false">6 · Audit entry</button>
+      </div>
+
+      <div class="demo-panel is-active" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+        <p class="demo-copy">Start in the library. Five flagship jobs run on this workspace today. Choose one to follow through the rest of the walkthrough.</p>
+        <div class="job-grid" id="job-picker" role="group" aria-label="Flagship workflows">
+          <button class="job" type="button" data-job="renewal" aria-pressed="true">
+            <span class="badge">Runnable</span>
+            <h3>Renewal &amp; Collections Risk</h3>
+            <p>Flags renewals closing inside 21 days that also carry overdue AR or an open P1 case.</p>
+          </button>
+          <button class="job" type="button" data-job="invoice" aria-pressed="false">
+            <span class="badge">Runnable</span>
+            <h3>Closed-Won to Invoice</h3>
+            <p>Finds Closed-Won deals with $0 invoiced and stages an invoice draft.</p>
+          </button>
+          <button class="job" type="button" data-job="duplicate" aria-pressed="false">
+            <span class="badge">Runnable</span>
+            <h3>Duplicate Vendor Bill</h3>
+            <p>Detects duplicate vendor bills and stages a hold draft for Controller sign-off.</p>
+          </button>
+          <button class="job" type="button" data-job="discount" aria-pressed="false">
+            <span class="badge">Runnable</span>
+            <h3>Early-Payment Discounts</h3>
+            <p>Surfaces unpaid bills whose early-payment discount window closes within seven days.</p>
+          </button>
+          <button class="job" type="button" data-job="aging" aria-pressed="false">
+            <span class="badge">Runnable</span>
+            <h3>Open AP Aging</h3>
+            <p>Summarizes unpaid AP, overdue balances, and amounts due this week.</p>
+          </button>
+        </div>
+        <figure class="shot">
+          <img src="demo/library-runnable.webp" width="1280" height="860" alt="Clavis workflow library filtered to runnable jobs in the Northline Field Services demo workspace.">
+          <figcaption>Library view: 377 jobs, 137 runnable, 240 labeled as needing a connector.</figcaption>
+        </figure>
+      </div>
+
+      <div class="demo-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+        <p class="demo-copy" id="run-copy">The operator runs Renewal &amp; Collections Risk against the workspace snapshot. Read jobs inspect records. Draft jobs also stage a write for approval.</p>
+        <div class="workspace">
+          <div class="workspace-bar"><span>Northline Field Services</span><span>Operator · Avery Chen</span></div>
+          <div class="workspace-role">Demo Mode · synthetic records · as of 2026-12-24</div>
+          <div class="workspace-body">
+            <article class="finding">
+              <span class="badge ink" id="run-mode">Read</span>
+              <h3 id="run-title">Renewal &amp; Collections Risk Brief</h3>
+              <p id="run-summary">Flags renewals closing inside 21 days that also carry overdue AR or an open P1 case. Salesforce + QuickBooks Online.</p>
+              <p class="sources" id="run-status">Run finished. Cited findings are ready.</p>
+            </article>
+          </div>
+        </div>
+        <figure class="shot">
+          <img src="demo/workflows-findings.webp" width="1280" height="1200" alt="Clavis live workflows screen after a run, showing cited findings from the synthetic Northline workspace.">
+          <figcaption>Live workflows after a run. Each finding lists the source records it came from.</figcaption>
+        </figure>
+      </div>
+
+      <div class="demo-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
+        <p class="demo-copy">Every finding cites its source records. These figures are from the synthetic Northline workspace.</p>
+        <div id="findings-panel">
+          <article class="finding"><span class="badge">High</span><h3>Renewal and collections risk · $590,000</h3><p>$590,000 renewals at risk · $117,600 overdue AR across three accounts.</p><p class="sources">Sources: SFDC-OPP-MPT-240, SFDC-OPP-SSL-215, SFDC-OPP-SCH-135, QBO-INV-MPT-1042, QBO-INV-SSL-2201, QBO-INV-SSL-2208, QBO-INV-SCH-0881</p></article>
+          <article class="finding"><span class="badge">High</span><h3>Midwest Precision Tooling renewal and collections risk</h3><p>$240,000 renewal 18d · P1 ERP sync failure blocking order release · $48,500 overdue 42d</p><p class="sources">Sources: SFDC-OPP-MPT-240, SFDC-CASE-P1-441, QBO-INV-MPT-1042</p></article>
+          <article class="finding"><span class="badge">High</span><h3>Sunbelt Senior Living renewal and collections risk</h3><p>$215,000 renewal 15d · P1 billing export case — invoices not landing · $54,300 overdue across 2 invoices</p><p class="sources">Sources: SFDC-OPP-SSL-215, SFDC-CASE-P1-442, QBO-INV-SSL-2201, QBO-INV-SSL-2208</p></article>
+          <article class="finding"><span class="badge">High</span><h3>Summit Commercial HVAC renewal and collections risk</h3><p>$135,000 renewal 12d · $14,800 overdue 19d</p><p class="sources">Sources: SFDC-OPP-SCH-135, QBO-INV-SCH-0881</p></article>
+        </div>
+        <figure class="shot">
+          <img src="demo/dashboard.webp" width="1280" height="1180" alt="Clavis dashboard for Northline Field Services with open AR, unpaid AP, pipeline, pending approvals, and cited findings.">
+          <figcaption>Dashboard after the run: $147,350 open AR, $36,400 unpaid AP, $1,920,000 pipeline, 2 pending approvals.</figcaption>
+        </figure>
+      </div>
+
+      <div class="demo-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4">
+        <p class="demo-copy" id="draft-copy">Renewal &amp; Collections Risk is a read job. It reports cited findings and does not stage a write. Closed-Won to Invoice and Duplicate Vendor Bill do stage drafts.</p>
+        <div id="draft-panel">
+          <article class="draft"><span class="badge ink">No draft</span><h3>Read job · nothing staged</h3><p>This job cites findings only. Switch to Closed-Won to Invoice or Duplicate Vendor Bill to see a staged write.</p></article>
+        </div>
+      </div>
+
+      <div class="demo-panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5">
+        <p class="demo-copy">The creator cannot approve. Controller, AR Manager, or Owner decide. In this demo, Avery Chen staged the writes as Operator. Morgan Hale, AR Manager, can approve the BlueRidge invoice draft. Riley Okonkwo, Controller, approves the Apex hold.</p>
+        <div class="split">
+          <div>
+            <article class="draft">
+              <span class="badge">Pending approval</span>
+              <h3>Invoice draft · BlueRidge Orthopedic Clinics · $160,000</h3>
+              <p>$160,000 · requires AR Manager · sources SFDC-OPP-BRO-160</p>
+            </article>
+            <article class="draft">
+              <span class="badge">Pending approval</span>
+              <h3>Vendor bill hold · Apex Industrial Hosting #APX-9921 · $8,450</h3>
+              <p>$8,450 · requires Controller · sources QBO-BILL-APX-9921-A, QBO-BILL-APX-9921-B</p>
+            </article>
+          </div>
+          <figure class="shot" style="margin-top:0">
+            <img src="demo/approvals-ar-manager.webp" width="1280" height="860" alt="Clavis approval queue signed in as AR Manager Morgan Hale, showing the BlueRidge invoice draft and Apex vendor bill hold.">
+            <figcaption>Approval queue as AR Manager. The invoice draft requires AR Manager; the hold requires Controller.</figcaption>
+          </figure>
+        </div>
+        <figure class="shot">
+          <img src="demo/approvals-both-approved.webp" width="1280" height="860" alt="Clavis approval queue after Controller Riley Okonkwo approved the Apex vendor bill hold and the BlueRidge invoice draft shows approved.">
+          <figcaption>After second-person approval: the Apex hold is approved by the Controller, and the BlueRidge invoice draft is approved.</figcaption>
+        </figure>
+      </div>
+
+      <div class="demo-panel" role="tabpanel" id="panel-6" aria-labelledby="tab-6">
+        <p class="demo-copy">The audit log is append-only. Runs, findings, staged drafts, and approval decisions stay on the record with actor, role, and source IDs. Export is available as CSV or JSON.</p>
+        <table class="audit-table">
+          <thead>
+            <tr><th>Actor</th><th>Action</th><th>Sources</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Operator</td><td>workflow_run</td><td>—</td></tr>
+            <tr><td>Operator</td><td>finding_generated</td><td>QBO-BILL-MCA-774, QBO-BILL-APX-9921-A, QBO-BILL-APX-9921-B, QBO-BILL-KFD-3310</td></tr>
+            <tr><td>Operator</td><td>draft_staged</td><td>SFDC-OPP-BRO-160</td></tr>
+            <tr><td>Operator</td><td>draft_staged</td><td>QBO-BILL-APX-9921-A, QBO-BILL-APX-9921-B</td></tr>
+            <tr><td>AR Manager</td><td>approval_decision</td><td>SFDC-OPP-BRO-160</td></tr>
+            <tr><td>Controller</td><td>approval_decision</td><td>QBO-BILL-APX-9921-A, QBO-BILL-APX-9921-B</td></tr>
+          </tbody>
+        </table>
+        <figure class="shot">
+          <img src="demo/audit-log.webp" width="1280" height="980" alt="Clavis append-only audit log showing workflow runs, cited findings, staged drafts, and approval decisions.">
+          <figcaption>Audit log from the demo workspace, including approval decisions and the source records behind each finding.</figcaption>
+        </figure>
+      </div>
+
+      <div class="demo-nav">
+        <button class="btn btn-ink" type="button" id="demo-prev">Previous step</button>
+        <button class="btn btn-vermilion" type="button" id="demo-next">Next step</button>
       </div>
     </div>
   </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Five flagship jobs, with the numbers attached</h2>
+      <div class="prose">
+        <p>These are the jobs a finance or RevOps buyer can check on the synthetic Northline workspace. Each result names the records behind it.</p>
+      </div>
+      <div class="flag-grid">
+        <article class="flag">
+          <span class="badge">RevOps · Read</span>
+          <h3>Renewal &amp; Collections Risk</h3>
+          <p>$590,000 in renewals at risk, with $117,600 overdue AR across Midwest Precision Tooling, Sunbelt Senior Living, and Summit Commercial HVAC.</p>
+        </article>
+        <article class="flag">
+          <span class="badge">Finance · Read → Draft</span>
+          <h3>Closed-Won to Invoice</h3>
+          <p>BlueRidge Orthopedic Clinics closed $160,000 and still shows $0 invoiced. Clavis stages an invoice draft for AR Manager approval.</p>
+        </article>
+        <article class="flag">
+          <span class="badge">Finance · Read → Draft</span>
+          <h3>Duplicate Vendor Bill</h3>
+          <p>Apex Industrial Hosting bill #APX-9921 appears twice at $8,450. Clavis stages a hold draft for Controller sign-off.</p>
+        </article>
+        <article class="flag">
+          <span class="badge amber">Finance · Read</span>
+          <h3>Early-Payment Discounts</h3>
+          <p>Keystone Freight &amp; Drayage #KFD-3310 has a $252 discount still open through 26 December.</p>
+        </article>
+        <article class="flag">
+          <span class="badge amber">Finance · Read</span>
+          <h3>Open AP Aging</h3>
+          <p>$36,400 unpaid AP, including $6,900 overdue on Meridian Compliance Advisors #MCA-774.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="decide">
     <div class="wrap">
       <p>Clavis drafts. Your team decides.</p>
     </div>
   </section>
+
   <section class="sec">
     <div class="wrap">
-      <h2>A person approves every result</h2>
+      <h2>Library of 377 jobs</h2>
       <div class="prose">
-        <p>Every job is designed so a person reviews the output before it is used. The default posture is read-only: Clavis inspects company information and drafts the next step, while a human stays responsible for any change.</p>
-        <p>Teams keep the judgment. The job keeps the busywork.</p>
+        <p>The library covers finance, RevOps, operations, and IT work for manufacturing, restaurant groups, distribution, and shared teams. A job is runnable when it only needs QuickBooks Online, Salesforce, or both, and those read-only connectors are available in the design-partner pilot.</p>
+        <p>The other 240 jobs stay browsable and labeled. They need a pilot connector such as Epicor Kinetic, Toast, Paycom, ADP, or QuickBooks Enterprise.</p>
+      </div>
+      <div class="lib-pair">
+        <figure class="shot">
+          <img src="demo/library-runnable.webp" width="1280" height="860" alt="Runnable Clavis workflows with Run buttons, including Renewal and Collections Risk and Closed-Won to Invoice.">
+          <figcaption>Runnable jobs execute against QuickBooks Online and Salesforce records.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="demo/library-needs-connector.webp" width="1280" height="860" alt="Clavis library filtered to jobs that need a connector, labeled Needs Epicor Kinetic and not runnable.">
+          <figcaption>Jobs that need a pilot connector stay listed and cannot run yet.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
+
   <section class="sec">
     <div class="wrap">
-      <h2>Systems and design-partner pilots</h2>
+      <h2>Second-person approval and roles</h2>
       <div class="prose">
-        <p>Jobs are written around the systems mid-size companies already run. Any connection from Clavis to those systems is a read-only design-partner pilot. It is not a live product integration.</p>
-        <p>Clavis is still in the lab. Read what it does here, then write if a design-partner conversation is useful.</p>
+        <p>Read jobs inspect records and cite sources. When a job proposes a write, Clavis stages a draft. The person who created the draft cannot approve it. Controller, AR Manager, or Owner decide. Viewer can inspect and cannot run jobs or approve writes.</p>
+      </div>
+      <div class="role-grid">
+        <div class="role"><strong>Owner</strong><span>Workspace control and approval authority.</span></div>
+        <div class="role"><strong>Controller</strong><span>Approves finance holds such as the Apex duplicate bill.</span></div>
+        <div class="role"><strong>AR Manager</strong><span>Approves invoice drafts such as BlueRidge $160,000.</span></div>
+        <div class="role"><strong>Operator</strong><span>Runs jobs and stages drafts for someone else to approve.</span></div>
+        <div class="role"><strong>Viewer</strong><span>Reads findings, briefs, and the audit log.</span></div>
       </div>
     </div>
   </section>
+
   <section class="sec">
     <div class="wrap">
-      <h2>Talk with PATNAIQ about Clavis</h2>
+      <h2>Weekly briefs</h2>
       <div class="prose">
-        <p>Ask about a job, a design-partner pilot, or a problem worth turning into a prompt your team can check.</p>
-        <p><a class="btn btn-vermilion" href="mailto:trustus@patnaiq.com?subject=Clavis">Email us about Clavis</a></p>
+        <p>A weekly brief always lands on the dashboard. Email and Slack deliver only when those channels are configured. The brief repeats the cited findings so a controller can review the week without opening every job.</p>
+      </div>
+      <div class="split">
+        <figure class="shot">
+          <img src="demo/briefs.webp" width="1280" height="1200" alt="Clavis scheduled briefs page with dashboard, email, and Slack channel status and a test brief for Northline Field Services.">
+          <figcaption>Briefs page: dashboard delivery is always on. Email and Slack stay optional.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="demo/dashboard-mobile.webp" width="390" height="1400" alt="Clavis dashboard on a phone, showing Northline Field Services metrics and cited findings.">
+          <figcaption>The same workspace on a phone: metrics, brief slot, and cited findings.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Who Clavis is for</h2>
+      <div class="prose">
+        <p>Clavis is built for finance and RevOps operators at mid-size companies, including manufacturers, restaurant groups, and distributors. The jobs follow the weekly work those teams already do: collections risk, invoice gaps, duplicate bills, discount windows, and AP aging.</p>
+        <ul>
+          <li>Finance: AP aging, duplicate vendor bills, early-payment discounts, and invoice drafts.</li>
+          <li>RevOps: renewal risk tied to overdue AR and open P1 cases, plus Closed-Won deals that never reached an invoice.</li>
+          <li>Operations: plant, store, and fulfillment jobs in the same library, many of them waiting on a pilot connector.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Connectors in a design-partner pilot</h2>
+      <div class="prose">
+        <p>QuickBooks Online and Salesforce are read-only connectors used in a design-partner pilot. They are not a general live product integration. Epicor Kinetic, Toast, Paycom, ADP, and QuickBooks Enterprise are pilot connectors. Jobs that need those systems stay labeled until that connector is in the pilot.</p>
+        <p>Clavis is still in the lab. The demo on this page uses synthetic Northline Field Services records only.</p>
+      </div>
+      <figure class="shot">
+        <img src="demo/connectors.webp" width="1280" height="860" alt="Clavis connector hub showing QuickBooks Online and Salesforce sandbox demo connectors, plus design-partner pilot connectors.">
+        <figcaption>Connector hub: QuickBooks Online and Salesforce for the pilot reads; other systems listed as design-partner pilots.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Book a design-partner pilot</h2>
+      <div class="prose">
+        <p>If a finance or RevOps team wants to run these jobs against its own records, write to PATNAIQ. The first conversation is about a design-partner pilot, the read-only connectors, and the approval path your Controller or AR Manager will own.</p>
+        <p><a class="btn btn-vermilion" href="mailto:trustus@patnaiq.com?subject=Clavis">Book a design-partner pilot</a></p>
       </div>
     </div>
   </section>
@@ -325,8 +661,156 @@
       <span class="rule-iq" aria-hidden="true"></span>
     </a>
     <p class="meta"><a href="https://patnaiq.com/">patnaiq.com</a> · <a href="mailto:trustus@patnaiq.com">trustus@patnaiq.com</a></p>
-    <p class="meta">© 2026 PATNAIQ · Updated <time datetime="2026-12-25">25 December 2026</time></p>
+    <p class="meta">© 2026 PATNAIQ · Updated <time datetime="2026-12-30">30 December 2026</time></p>
   </div>
 </footer>
+<script>
+(function () {
+  var jobs = {
+    renewal: {
+      mode: "Read",
+      title: "Renewal & Collections Risk Brief",
+      summary: "Flags renewals closing inside 21 days that also carry overdue AR or an open P1 case. Salesforce + QuickBooks Online.",
+      runCopy: "The operator runs Renewal & Collections Risk against the workspace snapshot. This is a read job: it inspects records and cites sources.",
+      draftCopy: "Renewal & Collections Risk is a read job. It reports cited findings and does not stage a write. Closed-Won to Invoice and Duplicate Vendor Bill do stage drafts.",
+      findings: [
+        { sev: "High", title: "Renewal and collections risk · $590,000", body: "$590,000 renewals at risk · $117,600 overdue AR across three accounts.", sources: "SFDC-OPP-MPT-240, SFDC-OPP-SSL-215, SFDC-OPP-SCH-135, QBO-INV-MPT-1042, QBO-INV-SSL-2201, QBO-INV-SSL-2208, QBO-INV-SCH-0881" },
+        { sev: "High", title: "Midwest Precision Tooling renewal and collections risk", body: "$240,000 renewal 18d · P1 ERP sync failure blocking order release · $48,500 overdue 42d", sources: "SFDC-OPP-MPT-240, SFDC-CASE-P1-441, QBO-INV-MPT-1042" },
+        { sev: "High", title: "Sunbelt Senior Living renewal and collections risk", body: "$215,000 renewal 15d · P1 billing export case — invoices not landing · $54,300 overdue across 2 invoices", sources: "SFDC-OPP-SSL-215, SFDC-CASE-P1-442, QBO-INV-SSL-2201, QBO-INV-SSL-2208" },
+        { sev: "High", title: "Summit Commercial HVAC renewal and collections risk", body: "$135,000 renewal 12d · $14,800 overdue 19d", sources: "SFDC-OPP-SCH-135, QBO-INV-SCH-0881" }
+      ],
+      drafts: []
+    },
+    invoice: {
+      mode: "Read → Draft",
+      title: "Closed-Won to Invoice Check",
+      summary: "Finds Closed-Won deals with $0 invoiced and stages an invoice draft for second-person approval. Salesforce + QuickBooks Online.",
+      runCopy: "The operator runs Closed-Won to Invoice. Clavis reads Salesforce and QuickBooks Online, then stages an invoice draft.",
+      draftCopy: "Clavis stages an invoice draft. The Operator who ran the job cannot approve it. An AR Manager decides.",
+      findings: [
+        { sev: "High", title: "BlueRidge Orthopedic Clinics Closed-Won with no invoice", body: "BlueRidge Orthopedic Clinics ($160,000 Closed-Won 14d ago, $0 invoiced in QuickBooks Online)", sources: "SFDC-OPP-BRO-160" }
+      ],
+      drafts: [
+        { title: "Invoice draft · BlueRidge Orthopedic Clinics · $160,000", body: "$160,000 · requires AR Manager · sources SFDC-OPP-BRO-160" }
+      ]
+    },
+    duplicate: {
+      mode: "Read → Draft",
+      title: "Duplicate Vendor Bill Check",
+      summary: "Detects duplicate vendor bills and stages a hold draft for Controller sign-off. QuickBooks Online.",
+      runCopy: "The operator runs Duplicate Vendor Bill Check against QuickBooks Online bills and stages a hold if the same bill appears twice.",
+      draftCopy: "Clavis stages a vendor-bill hold. The Operator cannot approve it. A Controller decides.",
+      findings: [
+        { sev: "High", title: "Duplicate vendor bill APX-9921", body: "Apex Industrial Hosting duplicate #APX-9921 ($8,450 × 2, due Dec 28)", sources: "QBO-BILL-APX-9921-A, QBO-BILL-APX-9921-B" }
+      ],
+      drafts: [
+        { title: "Vendor bill hold · Apex Industrial Hosting #APX-9921 · $8,450", body: "$8,450 · requires Controller · sources QBO-BILL-APX-9921-A, QBO-BILL-APX-9921-B" }
+      ]
+    },
+    discount: {
+      mode: "Read",
+      title: "Early-Payment Discounts Expiring",
+      summary: "Surfaces unpaid bills whose early-payment discount window closes within seven days. QuickBooks Online.",
+      runCopy: "The operator runs Early-Payment Discounts. This is a read job: it cites the bill and the discount still on the table.",
+      draftCopy: "Early-Payment Discounts is a read job. It reports the cited finding and does not stage a write.",
+      findings: [
+        { sev: "Medium", title: "Early-payment discount expiring · Keystone Freight & Drayage", body: "Keystone Freight & Drayage #KFD-3310 ($12,600, 2/10 Net 30 = $252 discount expiring Dec 26)", sources: "QBO-BILL-KFD-3310" }
+      ],
+      drafts: []
+    },
+    aging: {
+      mode: "Read",
+      title: "Open AP Aging",
+      summary: "Summarizes unpaid AP, overdue balances, and amounts due this week. QuickBooks Online.",
+      runCopy: "The operator runs Open AP Aging against unpaid QuickBooks Online bills.",
+      draftCopy: "Open AP Aging is a read job. It reports the cited aging summary and does not stage a write.",
+      findings: [
+        { sev: "Medium", title: "Open AP aging summary", body: "$36,400 unpaid AP ($6,900 overdue Meridian Compliance Advisors #MCA-774 13d overdue + $29,500 due this week)", sources: "QBO-BILL-MCA-774, QBO-BILL-APX-9921-A, QBO-BILL-APX-9921-B, QBO-BILL-KFD-3310" }
+      ],
+      drafts: []
+    }
+  };
+
+  var selected = "renewal";
+  var step = 1;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("[role='tab']"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll("[role='tabpanel']"));
+  var picker = document.getElementById("job-picker");
+  var findingsPanel = document.getElementById("findings-panel");
+  var draftPanel = document.getElementById("draft-panel");
+
+  function renderJob() {
+    var job = jobs[selected];
+    document.getElementById("run-mode").textContent = job.mode;
+    document.getElementById("run-title").textContent = job.title;
+    document.getElementById("run-summary").textContent = job.summary;
+    document.getElementById("run-copy").textContent = job.runCopy;
+    document.getElementById("draft-copy").textContent = job.draftCopy;
+    findingsPanel.innerHTML = job.findings.map(function (f) {
+      return '<article class="finding"><span class="badge">' + f.sev + "</span><h3>" + f.title + "</h3><p>" + f.body + '</p><p class="sources">Sources: ' + f.sources + "</p></article>";
+    }).join("");
+    if (job.drafts.length) {
+      draftPanel.innerHTML = job.drafts.map(function (d) {
+        return '<article class="draft"><span class="badge">Pending approval</span><h3>' + d.title + "</h3><p>" + d.body + "</p></article>";
+      }).join("");
+    } else {
+      draftPanel.innerHTML = '<article class="draft"><span class="badge ink">No draft</span><h3>Read job · nothing staged</h3><p>This job cites findings only. Switch to Closed-Won to Invoice or Duplicate Vendor Bill to see a staged write.</p></article>';
+    }
+    Array.prototype.forEach.call(picker.querySelectorAll(".job"), function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-job") === selected ? "true" : "false");
+    });
+  }
+
+  function showStep(n, focusTab) {
+    step = Math.max(1, Math.min(6, n));
+    tabs.forEach(function (tab, i) {
+      var on = i + 1 === step;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (panel, i) {
+      var on = i + 1 === step;
+      panel.classList.toggle("is-active", on);
+      if (on) panel.removeAttribute("hidden");
+      else panel.setAttribute("hidden", "");
+    });
+    document.getElementById("demo-prev").disabled = step === 1;
+    document.getElementById("demo-next").disabled = step === 6;
+    if (focusTab) tabs[step - 1].focus();
+    var active = document.getElementById("panel-" + step);
+    var imgs = active ? active.querySelectorAll("img") : [];
+    Array.prototype.forEach.call(imgs, function (img) {
+      if (!img.complete) img.loading = "eager";
+    });
+  }
+
+  picker.addEventListener("click", function (e) {
+    var btn = e.target.closest(".job");
+    if (!btn) return;
+    selected = btn.getAttribute("data-job");
+    renderJob();
+  });
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { showStep(i + 1, false); });
+    tab.addEventListener("keydown", function (e) {
+      var next = step;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = step === 6 ? 1 : step + 1;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = step === 1 ? 6 : step - 1;
+      else if (e.key === "Home") next = 1;
+      else if (e.key === "End") next = 6;
+      else return;
+      e.preventDefault();
+      showStep(next, true);
+    });
+  });
+
+  document.getElementById("demo-prev").addEventListener("click", function () { showStep(step - 1, false); });
+  document.getElementById("demo-next").addEventListener("click", function () { showStep(step + 1, false); });
+
+  renderJob();
+  showStep(1, false);
+})();
+</script>
 </body>
 </html>
